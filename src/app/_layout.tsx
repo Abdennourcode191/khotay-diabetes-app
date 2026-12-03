@@ -5,11 +5,12 @@ import * as SplashScreen from "expo-splash-screen";
 import { useAppBootstrap } from "../hooks/useAppBootstrap";
 import { setupRTL } from "../lib/rtl";
 import { SplashView } from "../features/splash/SplashView";
+import { AuthProvider } from "../features/auth/AuthContext";
 
 setupRTL();
 SplashScreen.preventAutoHideAsync();
 
-export default function RootLayout() {
+function RootNavigator() {
   const { ready, splashDone } = useAppBootstrap();
 
   useEffect(() => {
@@ -20,4 +21,12 @@ export default function RootLayout() {
   if (!splashDone) return <SplashView />;
 
   return <Stack screenOptions={{ headerShown: false }} />;
+}
+
+export default function RootLayout() {
+  return (
+    <AuthProvider>
+      <RootNavigator />
+    </AuthProvider>
+  );
 }

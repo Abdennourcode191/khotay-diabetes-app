@@ -3,10 +3,10 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Screen } from "../../../components/ui/Screen";
 import { AppLogo } from "../../../components/ui/AppLogo";
 import { Button } from "../../../components/ui/Button";
-
+import { useRouter } from "expo-router";
 export function WelcomeScreen() {
   const insets = useSafeAreaInsets();
-
+    const router = useRouter();
   return (
     <Screen
       className="px-7"
@@ -37,12 +37,12 @@ export function WelcomeScreen() {
 
       <View className="flex-1" />
 
-      <Button title="لنبدأ معًا" onPress={() => console.log("start")} />
+      <Button title="لنبدأ معًا" onPress={() => router.push("/sign-up")}/>
       <View className="mt-[22px]">
         <Button
           variant="link"
           title="لديّ حساب بالفعل"
-          onPress={() => console.log("login")}
+          onPress={() => router.push("/sign-in")}
         />
       </View>
     </Screen>

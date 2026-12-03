@@ -5,6 +5,7 @@ import {
   Tajawal_500Medium,
   Tajawal_700Bold,
 } from "@expo-google-fonts/tajawal";
+import { useAuth } from "../features/auth/AuthContext";
 
 export const SPLASH_MIN_MS = 2300;
 
@@ -14,6 +15,7 @@ export function useAppBootstrap() {
     Tajawal_500Medium,
     Tajawal_700Bold,
   });
+  const { loading: sessionLoading } = useAuth();
   const [minTimePassed, setMinTimePassed] = useState(false);
 
   // If the font fails, we continue with the system font instead of freezing the app
@@ -26,5 +28,5 @@ export function useAppBootstrap() {
     return () => clearTimeout(timer);
   }, [ready]);
 
-  return { ready, splashDone: ready && minTimePassed };
+  return { ready, splashDone: ready && !sessionLoading && minTimePassed };
 }

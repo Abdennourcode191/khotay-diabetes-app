@@ -11,6 +11,8 @@ module.exports = {
     muted: "#536b87",
     canvas: "#f7faff",
     soft: "#e3eeff",
+    error: "#a43f3f",
+    line: "#d3dfee",
     "accent-soft": "#a9c8f0",
     "accent-warm": "#ffd786",
   },

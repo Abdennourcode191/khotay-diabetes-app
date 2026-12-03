@@ -8,17 +8,25 @@ import {
   signOut,
   updateProfile,
 } from "firebase/auth";
+import { createUserProfile } from "../../profile/services/profileService";
 const auth = getAuth();
 
 export const MIN_PASSWORD_LENGTH = 12;
 
 export async function signUp(fullName: string, email: string, password: string) {
   const { user } = await createUserWithEmailAndPassword(auth, email.trim(), password);
+
+    try {
+    await createUserProfile(user.uid, { fullName, email });
+  } catch (e) {
+    console.log("PROFILE ERROR:", e);
+  }
+
   try {
     await updateProfile(user, { displayName: fullName.trim() });
     await sendEmailVerification(user);
   } catch {
-    // The account already exists. The "check your email" screen will have a resend button.
+    // The "check your email" screen has a resend button.
   }
 }
 export async function sendResetLink(email: string) {

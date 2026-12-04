@@ -1,6 +1,5 @@
 import { useState } from "react";
 import { Image, ScrollView, Text, View } from "react-native";
-import { useRouter } from "expo-router";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Screen } from "../../../components/ui/Screen";
 import { Button } from "../../../components/ui/Button";
@@ -10,7 +9,6 @@ import { completeOnboarding, SAVE_ERROR_MESSAGE } from "../services/onboardingSe
 
 export function CompleteScreen() {
   const insets = useSafeAreaInsets();
-  const router = useRouter();
   const { profile } = useProfile();
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
@@ -24,7 +22,7 @@ export function CompleteScreen() {
     setSaving(true);
     try {
       await completeOnboarding();
-      router.replace("/my-day"); // later: the plan setup welcome screen
+      
     } catch {
       setError(SAVE_ERROR_MESSAGE);
     } finally {

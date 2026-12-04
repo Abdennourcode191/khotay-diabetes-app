@@ -32,7 +32,7 @@ export function SignUpScreen() {
     setLoading(true);
     try {
       await signUp(fullName, email, password);
-      router.replace("/verify-email");
+      
     } catch (e) {
       setError(authErrorMessage(e));
     } finally {

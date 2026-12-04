@@ -23,8 +23,7 @@ export function SignInScreen() {
     setError("");
     setLoading(true);
     try {
-      const verified = await signIn(email, password);
-      router.replace(verified ? "/my-day" : "/verify-email");
+          await signIn(email, password);
     } catch (e) {
       setError(authErrorMessage(e));
     } finally {

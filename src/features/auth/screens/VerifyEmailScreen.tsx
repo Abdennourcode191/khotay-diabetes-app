@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
 import { AppState, ScrollView, Text, View } from "react-native";
-import { useRouter } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Screen } from "../../../components/ui/Screen";
@@ -9,7 +8,7 @@ import { useAuth } from "../AuthContext";
 import {
   authErrorMessage,
   discardUnverifiedAccount,
-  refreshVerification,
+  
   resendVerification,
 } from "../services/authService";
 
@@ -17,8 +16,7 @@ type Message = { kind: "error" | "info"; text: string } | null;
 
 export function VerifyEmailScreen() {
   const insets = useSafeAreaInsets();
-  const router = useRouter();
-  const { user } = useAuth();
+  const { user, refreshUser } = useAuth();
   const [checking, setChecking] = useState(false);
   const [message, setMessage] = useState<Message>(null);
   const [cooldown, setCooldown] = useState(30); // the first email was just sent
@@ -34,11 +32,8 @@ export function VerifyEmailScreen() {
     if (checking) return;
     setChecking(true);
     try {
-      const verified = await refreshVerification();
-      if (verified) {
-        router.replace("/my-day"); // later: onboarding
-        return;
-      }
+       const verified = await refreshUser();
+        if (verified) return; // the route rule moves the user on
       if (manual) {
         setMessage({
           kind: "error",
@@ -58,7 +53,11 @@ export function VerifyEmailScreen() {
     const sub = AppState.addEventListener("change", (state) => {
       if (state === "active") checkVerified(false);
     });
-    return () => sub.remove();
+        const poll = setInterval(() => checkVerified(false), 4000);
+    return () => {
+      sub.remove();
+      clearInterval(poll);
+    };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -75,7 +74,7 @@ export function VerifyEmailScreen() {
 
   async function handleOtherEmail() {
     await discardUnverifiedAccount();
-    router.replace("/sign-up");
+    
   }
 
   return (

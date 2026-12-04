@@ -6,34 +6,37 @@ import type { OnboardingStep } from "../onboarding/services/onboardingService";
 
 export type Profile = { fullName?: string; onboardingStep?: OnboardingStep };
 
+type Snapshot = { uid: string | null; profile: Profile | null };
 type ProfileState = { profile: Profile | null; loading: boolean };
 
 const ProfileContext = createContext<ProfileState>({ profile: null, loading: true });
 
 export function ProfileProvider({ children }: { children: ReactNode }) {
   const { user, loading: authLoading } = useAuth();
-  const [state, setState] = useState<ProfileState>({ profile: null, loading: true });
+  const [snapshot, setSnapshot] = useState<Snapshot>({ uid: null, profile: null });
+  const uid = user?.uid ?? null;
 
   useEffect(() => {
-    if (authLoading) return;
-    if (!user) {
-      setState({ profile: null, loading: false });
+    if (!uid) {
+      setSnapshot({ uid: null, profile: null });
       return;
     }
 
-    setState((s) => ({ ...s, loading: true }));
-    // Safety net: never keep the splash waiting forever if the network is down
-    const timer = setTimeout(() => setState((s) => ({ ...s, loading: false })), 6000);
+    // Safety net: never keep the app waiting forever if the network is down
+    const timer = setTimeout(
+      () => setSnapshot((s) => (s.uid === uid ? s : { uid, profile: null })),
+      6000
+    );
 
     const unsubscribe = onSnapshot(
-      doc(db, "users", user.uid),
+      doc(db, "users", uid),
       (snap) => {
         clearTimeout(timer);
-        setState({ profile: (snap.data() as Profile | undefined) ?? null, loading: false });
+        setSnapshot({ uid, profile: (snap.data() as Profile | undefined) ?? null });
       },
       () => {
         clearTimeout(timer);
-        setState({ profile: null, loading: false });
+        setSnapshot({ uid, profile: null });
       }
     );
 
@@ -41,9 +44,17 @@ export function ProfileProvider({ children }: { children: ReactNode }) {
       clearTimeout(timer);
       unsubscribe();
     };
-  }, [user?.uid, authLoading]);
+  }, [uid]);
 
-  return <ProfileContext.Provider value={state}>{children}</ProfileContext.Provider>;
+  const loading = authLoading || (uid !== null && snapshot.uid !== uid);
+
+  return (
+    <ProfileContext.Provider
+      value={{ profile: snapshot.uid === uid ? snapshot.profile : null, loading }}
+    >
+      {children}
+    </ProfileContext.Provider>
+  );
 }
 
 export const useProfile = () => useContext(ProfileContext);

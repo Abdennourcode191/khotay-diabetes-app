@@ -6,6 +6,7 @@ import {
   Tajawal_700Bold,
 } from "@expo-google-fonts/tajawal";
 import { useAuth } from "../features/auth/AuthContext";
+import { useProfile } from "../features/profile/ProfileContext";
 
 export const SPLASH_MIN_MS = 2300;
 
@@ -16,7 +17,9 @@ export function useAppBootstrap() {
     Tajawal_700Bold,
   });
   const { loading: sessionLoading } = useAuth();
+  const { loading: profileLoading } = useProfile();
   const [minTimePassed, setMinTimePassed] = useState(false);
+  const [splashDone, setSplashDone] = useState(false);
 
   // If the font fails, we continue with the system font instead of freezing the app
   const ready = fontsLoaded || !!fontError;
@@ -28,5 +31,11 @@ export function useAppBootstrap() {
     return () => clearTimeout(timer);
   }, [ready]);
 
-  return { ready, splashDone: ready && !sessionLoading && minTimePassed };
+  // Cold start only: once the splash has finished, it never comes back
+  const canFinish = ready && !sessionLoading && !profileLoading && minTimePassed;
+  useEffect(() => {
+    if (canFinish) setSplashDone(true);
+  }, [canFinish]);
+
+  return { ready, splashDone };
 }

@@ -6,6 +6,7 @@ import { useAppBootstrap } from "../hooks/useAppBootstrap";
 import { setupRTL } from "../lib/rtl";
 import { SplashView } from "../features/splash/SplashView";
 import { AuthProvider } from "../features/auth/AuthContext";
+import { ProfileProvider } from "../features/profile/ProfileContext";
 
 setupRTL();
 SplashScreen.preventAutoHideAsync();
@@ -26,7 +27,9 @@ function RootNavigator() {
 export default function RootLayout() {
   return (
     <AuthProvider>
-      <RootNavigator />
+      <ProfileProvider>
+        <RootNavigator />
+      </ProfileProvider>
     </AuthProvider>
   );
 }

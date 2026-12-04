@@ -22,6 +22,7 @@ export default function MyDayPlaceholder() {
             router.replace("/welcome");
           }}
         />
+        <Button variant="link" title="اختبار: فتح التهيئة" onPress={() => router.push("/intro")} />
       </View>
     </Screen>
   );

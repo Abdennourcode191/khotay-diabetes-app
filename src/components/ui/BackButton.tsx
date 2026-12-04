@@ -1,14 +1,20 @@
 import { Pressable, Text } from "react-native";
-import { useRouter } from "expo-router";
+import { Href, useRouter } from "expo-router";
 
-export function BackButton() {
+// fallback = where to go when there is no previous screen (null = do nothing)
+export function BackButton({ fallback = "/welcome" }: { fallback?: Href | null }) {
   const router = useRouter();
+
+  function handlePress() {
+    if (router.canGoBack()) router.back();
+    else if (fallback) router.replace(fallback);
+  }
 
   return (
     <Pressable
       accessibilityRole="button"
       accessibilityLabel="رجوع"
-      onPress={() => (router.canGoBack() ? router.back() : router.replace("/welcome"))}
+      onPress={handlePress}
       className="h-11 w-11 items-center justify-center rounded-2xl active:opacity-60"
     >
       <Text className="font-tajawal text-[32px] leading-[38px] text-ink">›</Text>

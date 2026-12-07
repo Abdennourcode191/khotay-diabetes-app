@@ -6,13 +6,7 @@ import { OptionSheet } from "../components/OptionSheet";
 import { Toggle } from "../../../components/ui/Toggle";
 import { SAVE_ERROR_MESSAGE, saveStep } from "../services/onboardingService";
 import { useRouter } from "expo-router";
-
-const TIMES = [
-  { value: "08:00", label: "8:00 صباحًا" },
-  { value: "12:00", label: "12:00 ظهرًا" },
-  { value: "20:00", label: "8:00 مساءً" },
-  { value: "21:00", label: "9:00 مساءً" },
-];
+import { REMINDER_TIMES as TIMES } from "../../../constants/times";
 
 export function RemindersScreen() {
   const router = useRouter();

@@ -8,8 +8,7 @@ import {
   signOut,
   updateProfile,
 } from "firebase/auth";
-import { createUserProfile } from "../../profile/services/profileService";
-const auth = getAuth();
+import { createUserProfile, deleteUserProfile } from "../../profile/services/profileService";const auth = getAuth();
 
 export const MIN_PASSWORD_LENGTH = 12;
 
@@ -61,8 +60,11 @@ export async function resendVerification() {
 
 // "Use another email": remove the unverified account so the user can start fresh
 export async function discardUnverifiedAccount() {
+  const user = auth.currentUser;
+  if (!user) return;
   try {
-    if (auth.currentUser) await deleteUser(auth.currentUser);
+    await deleteUserProfile(user.uid); // remove the profile first, so no leftover document stays
+    await deleteUser(user);
   } catch {
     await signOut(auth);
   }

@@ -7,16 +7,19 @@ type Props = {
   label: string;
   selected: boolean;
   onPress: () => void;
+  tone?: "ink" | "primary"; // colour of the border when selected
 };
 
-export function PreferenceRow({ icon, label, selected, onPress }: Props) {
+export function PreferenceRow({ icon, label, selected, onPress, tone = "ink" }: Props) {
   return (
     <Pressable
       onPress={onPress}
       accessibilityRole="checkbox"
       accessibilityState={{ checked: selected }}
       className={`h-[58px] flex-row items-center gap-3.5 rounded-2xl border px-[18px] ${
-        selected ? "border-ink bg-soft" : "border-line bg-white"
+        selected
+          ? `${tone === "primary" ? "border-primary" : "border-ink"} bg-soft`
+          : "border-line bg-white"
       }`}
     >
       <MaterialCommunityIcons name={icon} size={24} color="#173a63" />

@@ -3,9 +3,15 @@ import { doc, onSnapshot } from "firebase/firestore";
 import { db } from "../../lib/firebase";
 import { useAuth } from "../auth/AuthContext";
 import type { OnboardingStep } from "../onboarding/services/onboardingService";
+import type { FollowUpPreferences } from "../../constants/followUp";
 
-export type Profile = { fullName?: string; onboardingStep?: OnboardingStep };
-
+export type Profile = {
+  fullName?: string;
+  onboardingStep?: OnboardingStep;
+  planStatus?: "skipped" | "done";
+  followUpPreferences?: FollowUpPreferences;
+  reminderPreference?: { enabled?: boolean; time?: string | null };
+};
 type Snapshot = { uid: string | null; profile: Profile | null };
 type ProfileState = { profile: Profile | null; loading: boolean };
 

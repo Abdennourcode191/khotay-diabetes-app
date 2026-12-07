@@ -3,6 +3,7 @@ import { Href, usePathname, useRootNavigationState, useRouter } from "expo-route
 import { useAuth } from "../features/auth/AuthContext";
 import { useProfile } from "../features/profile/ProfileContext";
 import { ONBOARDING_PATHS, onboardingRouteFor } from "../features/onboarding/routes";
+import { PLAN_PATHS } from "../features/plan/routes";
 
 const AUTH_PATHS = ["/welcome", "/sign-in", "/sign-up", "/forgot-password"];
 
@@ -29,10 +30,20 @@ export function useRouteGate() {
     } else if (profile?.onboardingStep !== "done") {
       home = onboardingRouteFor(profile?.onboardingStep);
       allowed = ONBOARDING_PATHS.includes(pathname);
+    } else if (!profile?.planStatus) {
+      // Onboarding is done, the plan has not been started or postponed yet
+      home = "/plan-welcome";
+      allowed = PLAN_PATHS.includes(pathname);
     } else {
       home = "/my-day";
-      // Everything that is not an entry or onboarding screen belongs to the app
-      allowed = ![...AUTH_PATHS, ...ONBOARDING_PATHS, "/verify-email", "/"].includes(pathname);
+      // Plan screens stay open here, so the plan can be edited later
+      allowed = ![
+        ...AUTH_PATHS,
+        ...ONBOARDING_PATHS,
+        "/verify-email",
+        "/plan-welcome",
+        "/",
+      ].includes(pathname);
     }
 
     if (!allowed) router.replace(home);
@@ -43,6 +54,7 @@ export function useRouteGate() {
     user,
     emailVerified,
     profile?.onboardingStep,
+    profile?.planStatus,
     pathname,
     router,
   ]);

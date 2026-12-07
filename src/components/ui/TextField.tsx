@@ -8,25 +8,28 @@ type Props = TextInputProps & {
 };
 
 export function TextField({ label, trailing, ltr, style, ...inputProps }: Props) {
+  const multiline = !!inputProps.multiline;
+
   return (
     <View>
       <Text className="mb-2 font-tajawal-medium text-sm text-ink">{label}</Text>
 
       <View
-  className={`h-14 justify-center rounded-[14px] border bg-white ${
-    inputProps.value ? "border-accent-soft" : "border-line"
-  }`}
->
+        className={`rounded-[14px] border bg-white ${
+          multiline ? "h-[116px]" : "h-14 justify-center"
+        } ${inputProps.value ? "border-accent-soft" : "border-line"}`}
+      >
         <TextInput
           {...inputProps}
           placeholderTextColor="#536b87"
           className="h-full font-tajawal text-base text-ink"
           style={[
             {
-              paddingVertical: 0,
+              paddingVertical: multiline ? 16 : 0,
               paddingStart: 16,
               paddingEnd: trailing ? 56 : 16,
               textAlign: "right",
+              textAlignVertical: multiline ? "top" : "center",
               writingDirection: ltr ? "ltr" : "rtl",
             },
             style,

@@ -1,5 +1,6 @@
-import { doc, serverTimestamp, setDoc } from "firebase/firestore";
-import { db } from "../../../lib/firebase";
+import { deleteDoc, doc, serverTimestamp, setDoc } from "firebase/firestore";
+import { auth, db } from "../../../lib/firebase";
+import type { FollowUpPreferences } from "../../../constants/followUp";
 
 export const TERMS_VERSION = 1;
 
@@ -19,6 +20,22 @@ export async function createUserProfile(
       onboardingStep: "intro",
       createdAt: serverTimestamp(),
     },
+    { merge: true }
+  );
+}
+
+export async function deleteUserProfile(uid: string) {
+  await deleteDoc(doc(db, "users", uid));
+}
+
+// One stored copy, used by onboarding and by the plan
+export async function saveFollowUpPreferences(prefs: FollowUpPreferences) {
+  const uid = auth.currentUser?.uid;
+  if (!uid) throw new Error("not-signed-in");
+
+  await setDoc(
+    doc(db, "users", uid),
+    { followUpPreferences: prefs, updatedAt: serverTimestamp() },
     { merge: true }
   );
 }

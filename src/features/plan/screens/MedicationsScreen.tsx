@@ -17,18 +17,18 @@ export function MedicationsScreen() {
   const goNext = usePlanNext();
   const { added } = useLocalSearchParams<{ added?: string }>();
   const { medications, loading } = useMedications();
-  const [showBanner, setShowBanner] = useState(false);
+  const [expiredBanner, setExpiredBanner] = useState<string>();
   const [toDelete, setToDelete] = useState<Medication | null>(null);
   const [deleting, setDeleting] = useState(false);
   const [error, setError] = useState("");
 
   const isEmpty = !loading && medications.length === 0;
+  const showBanner = !!added && expiredBanner !== added;
 
   // The "medication added" banner shows for a few seconds after coming back from the form
   useEffect(() => {
     if (!added) return;
-    setShowBanner(true);
-    const timer = setTimeout(() => setShowBanner(false), 3500);
+    const timer = setTimeout(() => setExpiredBanner(added), 3500);
     return () => clearTimeout(timer);
   }, [added]);
 

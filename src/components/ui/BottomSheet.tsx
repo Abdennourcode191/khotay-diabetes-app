@@ -1,10 +1,16 @@
 import { ReactNode } from "react";
-import { KeyboardAvoidingView, Modal, Platform, Pressable } from "react-native";
+import { KeyboardAvoidingView, Modal, Platform, Pressable, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
-type Props = { visible: boolean; onClose: () => void; children: ReactNode };
+type Props = {
+  visible: boolean;
+  onClose: () => void;
+  children: ReactNode;
+  tone?: "canvas" | "white";
+  handle?: boolean;
+};
 
-export function BottomSheet({ visible, onClose, children }: Props) {
+export function BottomSheet({ visible, onClose, children, tone = "canvas", handle }: Props) {
   const insets = useSafeAreaInsets();
 
   return (
@@ -21,9 +27,17 @@ export function BottomSheet({ visible, onClose, children }: Props) {
           {/* This inner Pressable stops taps on the sheet from closing it */}
           <Pressable
             onPress={() => {}}
-            className="rounded-t-3xl bg-canvas px-7 pt-6"
+            className={`px-7 pt-6 ${
+              tone === "white" ? "rounded-t-[28px] bg-white" : "rounded-t-3xl bg-canvas"
+            }`}
             style={{ direction: "rtl", paddingBottom: insets.bottom + 24 }}
           >
+            {handle ? (
+              <View
+                className="h-1 w-12 rounded-sm bg-line"
+                style={{ position: "absolute", top: 12, alignSelf: "center" }}
+              />
+            ) : null}
             {children}
           </Pressable>
         </Pressable>

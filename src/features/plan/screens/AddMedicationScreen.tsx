@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Pressable, Text, View } from "react-native";
-import { useLocalSearchParams, useRouter } from "expo-router";
+import { Href, useLocalSearchParams, useRouter } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
 import { OnboardingStepLayout } from "../../onboarding/components/OnboardingStepLayout";
 import { OptionSheet } from "../../onboarding/components/OptionSheet";
@@ -9,11 +9,12 @@ import { TextField } from "../../../components/ui/TextField";
 import { REMINDER_TIMES, timeLabel } from "../../../constants/times";
 import { useMedications } from "../../medications/hooks/useMedications";
 import { addMedication, updateMedication } from "../../medications/services/medicationService";
+import { requestNotificationPermission } from "../../reminders/notifications";
 import { NoteSheet } from "../components/NoteSheet";
 
 export function AddMedicationScreen() {
   const router = useRouter();
-  const { id } = useLocalSearchParams<{ id?: string }>();
+  const { id, returnTo } = useLocalSearchParams<{ id?: string; returnTo?: string }>();
   const { medications } = useMedications();
   const editing = id ? medications.find((m) => m.id === id) : undefined;
   const isEdit = !!id;
@@ -51,9 +52,10 @@ export function AddMedicationScreen() {
     setSaving(true);
     try {
       const input = { name, instructions, reminderTimes: times, note };
+      if (times.length > 0) await requestNotificationPermission();
       if (isEdit && id) {
         await updateMedication(id, input);
-        router.dismissTo("/medications");
+        router.dismissTo((returnTo ?? "/medications") as Href);
         return;
       }
       await addMedication(input);
@@ -65,7 +67,8 @@ export function AddMedicationScreen() {
         setNotice("✓ تمت إضافة الدواء");
         setFormKey((k) => k + 1); // brings the empty form back to the top
       } else {
-        router.dismissTo({ pathname: "/medications", params: { added: String(Date.now()) } });
+        if (returnTo) router.dismissTo(returnTo as Href);
+        else router.dismissTo({ pathname: "/medications", params: { added: String(Date.now()) } });
       }
     } catch {
       setError(SAVE_ERROR_MESSAGE);

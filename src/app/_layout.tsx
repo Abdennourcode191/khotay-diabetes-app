@@ -8,12 +8,17 @@ import { setupRTL } from "../lib/rtl";
 import { SplashView } from "../features/splash/SplashView";
 import { AuthProvider } from "../features/auth/AuthContext";
 import { ProfileProvider } from "../features/profile/ProfileContext";
+import { PlanFlowProvider } from "../features/plan/PlanFlowContext";
+import { useReminderScheduler } from "../features/reminders/hooks/useReminderScheduler";
+import { useNotificationFeed } from "../features/notifications/hooks/useNotificationFeed";
 
 setupRTL();
 SplashScreen.preventAutoHideAsync();
 
 function GatedStack() {
   useRouteGate();
+  useReminderScheduler();
+  useNotificationFeed();
   return <Stack screenOptions={{ headerShown: false }} />;
 }
 
@@ -27,7 +32,11 @@ function RootNavigator() {
   if (!ready) return null;
   if (!splashDone) return <SplashView />;
 
-  return <GatedStack />;
+  return (
+    <PlanFlowProvider>
+      <GatedStack />
+    </PlanFlowProvider>
+  );
 }
 
 export default function RootLayout() {

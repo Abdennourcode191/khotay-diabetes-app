@@ -21,7 +21,7 @@ import {
 
 export function PlanReviewScreen() {
   const router = useRouter();
-  const { setEditing } = usePlanFlow();
+  const { startEditing, stopEditing } = usePlanFlow();
   const { profile } = useProfile();
   const { plan } = usePlan();
   const { medications } = useMedications();
@@ -45,12 +45,12 @@ export function PlanReviewScreen() {
 
   useFocusEffect(
     useCallback(() => {
-      setEditing(false);
-    }, [setEditing])
+      stopEditing();
+    }, [stopEditing])
   );
 
   function edit(href: Href) {
-    setEditing(true);
+    startEditing("/plan-review");
     router.push(href);
   }
 

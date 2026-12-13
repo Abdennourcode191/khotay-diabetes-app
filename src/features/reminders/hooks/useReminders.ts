@@ -10,10 +10,12 @@ export function useReminders() {
   const { user } = useAuth();
   const uid = user?.uid;
   const [reminders, setReminders] = useState<Reminder[]>([]);
+  const [loaded, setLoaded] = useState(false);
 
   useEffect(() => {
     if (!uid) {
       setReminders([]);
+      setLoaded(true);
       return;
     }
     return onSnapshot(
@@ -23,10 +25,14 @@ export function useReminders() {
           .map((d) => ({ id: d.id, category: d.data().category, time: d.data().time }) as Reminder)
           .sort((a, b) => a.time.localeCompare(b.time));
         setReminders(list);
+        setLoaded(true);
       },
-      () => setReminders([])
+      () => {
+        setReminders([]);
+        setLoaded(true);
+      }
     );
   }, [uid]);
 
-  return { reminders };
+  return { reminders, loaded };
 }

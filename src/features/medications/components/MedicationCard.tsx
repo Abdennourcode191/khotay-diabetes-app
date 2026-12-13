@@ -3,11 +3,20 @@ import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { timeLabel } from "../../../constants/times";
 import type { Medication } from "../types";
 
-type Props = { medication: Medication; onEdit: () => void; onDelete: () => void };
+type Props = {
+  medication: Medication;
+  onEdit: () => void;
+  onDelete: () => void;
+  selected?: boolean;
+};
 
-export function MedicationCard({ medication, onEdit, onDelete }: Props) {
+export function MedicationCard({ medication, onEdit, onDelete, selected }: Props) {
   return (
-    <View className="rounded-2xl border border-line bg-white px-5 pt-[17px]">
+    <View
+      className={`rounded-2xl border bg-white px-5 pt-[17px] ${
+        selected ? "border-primary" : "border-line"
+      }`}
+    >
       <View className="flex-row items-center gap-4">
         <MaterialCommunityIcons name="pill" size={24} color="#173a63" />
         <Text className="flex-1 font-tajawal-bold text-lg leading-[25px] text-ink">

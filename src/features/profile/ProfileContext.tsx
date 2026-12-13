@@ -7,10 +7,17 @@ import type { FollowUpPreferences } from "../../constants/followUp";
 
 export type Profile = {
   fullName?: string;
+  age?: number;
   onboardingStep?: OnboardingStep;
   planStatus?: "skipped" | "done";
   followUpPreferences?: FollowUpPreferences;
   reminderPreference?: { enabled?: boolean; time?: string | null };
+  notificationPreferences?: { medication?: boolean; glucose?: boolean; activity?: boolean };
+  diabetesProfile?: {
+    type?: string | null;
+    diagnosisTimeframe?: string | null;
+    diagnosisYear?: number | null;
+  };
 };
 type Snapshot = { uid: string | null; profile: Profile | null };
 type ProfileState = { profile: Profile | null; loading: boolean };

@@ -1,26 +1,3 @@
-import { Text, View } from "react-native";
-import { Screen } from "../../components/ui/Screen";
-import { Button } from "../../components/ui/Button";
-import { useAuth } from "../../features/auth/AuthContext";
-import { signOutUser } from "../../features/auth/services/authService";
+import { MyDayScreen } from "../../features/day/screens/MyDayScreen";
 
-// TEMPORARY placeholder, replaced by the real My Day screen later
-export default function MyDayPlaceholder() {
-  const { user } = useAuth();
-
-  return (
-    <Screen className="items-center justify-center gap-6 px-7">
-      <Text className="font-tajawal-bold text-3xl text-ink">يومي</Text>
-      <Text className="font-tajawal text-base text-muted">{user?.email}</Text>
-      <View className="self-stretch">
-        <Button
-          title="تسجيل الخروج"
-          onPress={async () => {
-            await signOutUser();
-          }}
-        />
-        
-      </View>
-    </Screen>
-  );
-}
+export default MyDayScreen;

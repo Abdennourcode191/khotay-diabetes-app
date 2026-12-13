@@ -19,6 +19,7 @@ import {
   deleteReminder,
   saveRemindersEnabled,
 } from "../../reminders/services/reminderService";
+import { requestNotificationPermission } from "../../reminders/notifications";
 import { usePlanNext } from "../hooks/usePlanNext";
 
 export function PlanRemindersScreen() {
@@ -36,7 +37,10 @@ export function PlanRemindersScreen() {
     setError("");
     setSaving(true);
     try {
-      if (save) await saveRemindersEnabled(enabled);
+      if (save) {
+        if (enabled) await requestNotificationPermission();
+        await saveRemindersEnabled(enabled);
+      }
       goNext("/plan-review");
     } catch {
       setError(SAVE_ERROR_MESSAGE);
@@ -152,6 +156,7 @@ export function PlanRemindersScreen() {
         visible={sheetOpen}
         categoryTitle={categoryTitle(category)}
         onSave={async (time) => {
+          await requestNotificationPermission();
           await addReminder(category, time);
           setSheetOpen(false);
         }}

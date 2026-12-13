@@ -3,12 +3,13 @@ import { usePlanFlow } from "../PlanFlowContext";
 
 export function usePlanNext() {
   const router = useRouter();
-  const { editing, setEditing } = usePlanFlow();
+  const { returnTo, stopEditing } = usePlanFlow();
 
   return (next: Href) => {
-    if (editing) {
-      setEditing(false);
-      router.dismissTo("/plan-review");
+    if (returnTo) {
+      const target = returnTo;
+      stopEditing();
+      router.dismissTo(target);
     } else {
       router.push(next);
     }

@@ -1,14 +1,19 @@
 import { Pressable, Text, View } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 
-type Props = { label: string; selected: boolean; onPress: () => void };
+type Props = {
+  label: string;
+  selected: boolean;
+  onPress: () => void;
+  multiple?: boolean;
+};
 
-export function ChoiceRow({ label, selected, onPress }: Props) {
+export function ChoiceRow({ label, selected, onPress, multiple }: Props) {
   return (
     <Pressable
       onPress={onPress}
-      accessibilityRole="radio"
-      accessibilityState={{ selected }}
+      accessibilityRole={multiple ? "checkbox" : "radio"}
+      accessibilityState={multiple ? { checked: selected } : { selected }}
       className={`h-[60px] flex-row items-center justify-between rounded-2xl px-5 ${
         selected ? "border-[1.5px] border-primary bg-soft" : "border border-line bg-white"
       }`}

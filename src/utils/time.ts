@@ -21,3 +21,9 @@ export function parseTimeInput(
   const hour24 = period === "am" ? hour % 12 : (hour % 12) + 12;
   return { time: `${String(hour24).padStart(2, "0")}:${String(minute).padStart(2, "0")}` };
 }
+
+// 19:45 for a Date, in the 24-hour form we store
+export function toHHmm(date: Date) {
+  const pad = (n: number) => String(n).padStart(2, "0");
+  return `${pad(date.getHours())}:${pad(date.getMinutes())}`;
+}

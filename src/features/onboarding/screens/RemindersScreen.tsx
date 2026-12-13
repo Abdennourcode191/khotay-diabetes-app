@@ -7,6 +7,7 @@ import { Toggle } from "../../../components/ui/Toggle";
 import { SAVE_ERROR_MESSAGE, saveStep } from "../services/onboardingService";
 import { useRouter } from "expo-router";
 import { REMINDER_TIMES as TIMES } from "../../../constants/times";
+import { requestNotificationPermission } from "../../reminders/notifications";
 
 export function RemindersScreen() {
   const router = useRouter();
@@ -23,6 +24,7 @@ export function RemindersScreen() {
     setError("");
     setSaving(true);
     try {
+      if (withAnswers && enabled) await requestNotificationPermission();
       await saveStep(
         "privacy",
         withAnswers ? { reminderPreference: { enabled, time: enabled ? time : null } } : {}

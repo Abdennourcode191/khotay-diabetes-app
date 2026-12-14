@@ -4,6 +4,7 @@ import {
   Tajawal_400Regular,
   Tajawal_500Medium,
   Tajawal_700Bold,
+  Tajawal_800ExtraBold,
 } from "@expo-google-fonts/tajawal";
 import { useAuth } from "../features/auth/AuthContext";
 import { useProfile } from "../features/profile/ProfileContext";
@@ -15,6 +16,7 @@ export function useAppBootstrap() {
     Tajawal_400Regular,
     Tajawal_500Medium,
     Tajawal_700Bold,
+    Tajawal_800ExtraBold,
   });
   const { loading: sessionLoading } = useAuth();
   const { loading: profileLoading } = useProfile();

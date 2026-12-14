@@ -5,7 +5,7 @@ export function Screen({ style, ...props }: ViewProps) {
   return (
     <View
       {...props}
-      className={`flex-1 bg-canvas ${props.className ?? ""}`}
+      className={`flex-1 bg-background ${props.className ?? ""}`}
       style={[{ direction: "rtl" }, style]}
     />
   );

@@ -30,18 +30,18 @@ export function OptionSheet<T extends string>({
         {/* This inner Pressable stops taps on the sheet from closing it */}
         <Pressable
           onPress={() => {}}
-          className="rounded-t-3xl bg-canvas px-6 pt-6"
+          className="rounded-t-3xl bg-background px-6 pt-6"
           style={{ direction: "rtl", paddingBottom: insets.bottom + 24 }}
         >
-          <Text className="font-tajawal-medium text-2xl leading-[34px] text-ink">{title}</Text>
+          <Text className="font-tajawal-medium text-2xl leading-[34px] text-text-primary">{title}</Text>
           <View className="mt-[54px] gap-2">
             {options.map((o) => (
               <Pressable
                 key={o.value}
                 onPress={() => onSelect(o.value)}
-                className="h-12 justify-center rounded-xl border border-line bg-white px-4 active:opacity-70"
+                className="h-12 justify-center rounded-xl border border-border bg-white px-4 active:opacity-70"
               >
-                <Text className="font-tajawal-medium text-base text-ink">{o.label}</Text>
+                <Text className="font-tajawal-medium text-base text-text-primary">{o.label}</Text>
               </Pressable>
             ))}
           </View>

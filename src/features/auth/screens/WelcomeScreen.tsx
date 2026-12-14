@@ -22,7 +22,7 @@ export function WelcomeScreen() {
       />
 
       <View className="mt-9 flex-row items-start gap-3">
-        <Text className="flex-1 font-tajawal-medium text-[32px] leading-[45px] text-ink">
+        <Text className="flex-1 font-tajawal-medium text-[32px] leading-[45px] text-text-primary">
           {"حياتك مستمرة\nونحن بجانبك"}
         </Text>
         <Image
@@ -31,7 +31,7 @@ export function WelcomeScreen() {
         />
       </View>
 
-      <Text className="mt-9 font-tajawal text-[17px] leading-6 text-muted">
+      <Text className="mt-9 font-tajawal text-[17px] leading-6 text-text-secondary">
         مساحة مريحة لمتابعة السكري يومًا بيوم، إلى جانب رعاية فريقك الطبي.
       </Text>
 

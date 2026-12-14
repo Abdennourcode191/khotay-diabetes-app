@@ -94,11 +94,11 @@ export function DailyFollowUpScreen() {
       >
         <View className="flex-row items-start gap-[18px]">
           <BackButton fallback="/my-day" />
-          <Text className="mt-2 flex-1 font-tajawal-bold text-[32px] leading-[45px] text-ink">
+          <Text className="mt-2 flex-1 font-tajawal-bold text-[32px] leading-[45px] text-text-primary">
             {complete ? "خطواتك مسجّلة" : "متابعة اليوم"}
           </Text>
         </View>
-        <Text className="mt-[3px] font-tajawal text-sm text-muted">
+        <Text className="mt-[3px] font-tajawal text-sm text-text-secondary">
           {complete ? "شكرًا لاهتمامك بيومك، على طريقتك" : "خطوات بسيطة، وبالوتيرة التي تناسبك"}
         </Text>
 
@@ -113,12 +113,12 @@ export function DailyFollowUpScreen() {
         {total === 0 ? (
           <Pressable
             onPress={() => router.push("/plan-preferences")}
-            className="mt-4 rounded-2xl border border-line bg-white px-5 py-4 active:opacity-80"
+            className="mt-4 rounded-2xl border border-border bg-white px-5 py-4 active:opacity-80"
           >
-            <Text className="font-tajawal-medium text-[17px] leading-6 text-ink">
+            <Text className="font-tajawal-medium text-[17px] leading-6 text-text-primary">
               لم تختر خطوات للمتابعة بعد
             </Text>
-            <Text className="mt-1 font-tajawal text-sm leading-5 text-primary">
+            <Text className="mt-1 font-tajawal text-sm leading-5 text-action">
               اختر ما يناسبك من تفضيلات المتابعة
             </Text>
           </Pressable>
@@ -140,7 +140,7 @@ export function DailyFollowUpScreen() {
           onPress={() => router.push("/daily-notes")}
           className="mt-6 h-11 justify-center active:opacity-60"
         >
-          <Text className="font-tajawal-bold text-base text-primary">
+          <Text className="font-tajawal-bold text-base text-action">
             {note ? "عدّل ملاحظة يومك" : "أضف ملاحظة ليومك (اختياري)"}
           </Text>
         </Pressable>

@@ -48,12 +48,12 @@ export function NotificationsScreen() {
 
         {caughtUp || empty ? (
           <View className="mt-8 gap-3">
-            <View className="h-[200px] items-center rounded-2xl bg-soft px-5 pt-[22px]">
+            <View className="h-[200px] items-center rounded-2xl bg-surface-soft px-5 pt-[22px]">
               <Ionicons name="heart-outline" size={24} color="#173a63" />
-              <Text className="mt-[22px] text-center font-tajawal-medium text-[23px] leading-8 text-ink">
+              <Text className="mt-[22px] text-center font-tajawal-medium text-[23px] leading-8 text-text-primary">
                 {caughtUp ? "اطّلعت على كل جديد" : "لا توجد إشعارات بعد"}
               </Text>
-              <Text className="mt-[15px] text-center font-tajawal text-base leading-[22px] text-muted">
+              <Text className="mt-[15px] text-center font-tajawal text-base leading-[22px] text-text-secondary">
                 {caughtUp ? "لا توجد إشعارات غير مقروءة الآن." : "ستظهر هنا التذكيرات التي تصلك."}
               </Text>
             </View>
@@ -66,7 +66,7 @@ export function NotificationsScreen() {
               onPress={() => router.push("/notification-settings")}
             />
             {caughtUp ? (
-              <Text className="font-tajawal text-sm leading-5 text-muted">
+              <Text className="font-tajawal text-sm leading-5 text-text-secondary">
                 الإشعارات المقروءة تبقى في قائمة الكل.
               </Text>
             ) : null}
@@ -85,11 +85,11 @@ export function NotificationsScreen() {
                     onPress={() => setFilter(f.key)}
                     accessibilityRole="radio"
                     accessibilityState={{ selected }}
-                    className={`flex-1 rounded-2xl px-4 py-2.5 ${selected ? "bg-soft" : "bg-white"}`}
+                    className={`flex-1 rounded-2xl px-4 py-2.5 ${selected ? "bg-surface-soft" : "bg-white"}`}
                   >
                     <Text
                       className={`font-tajawal-bold text-base leading-[22px] ${
-                        selected ? "text-primary" : "text-muted"
+                        selected ? "text-action" : "text-text-secondary"
                       }`}
                     >
                       {f.label}
@@ -100,14 +100,14 @@ export function NotificationsScreen() {
             </View>
 
             <Pressable onPress={() => router.push("/notification-settings")} className="active:opacity-60">
-              <Text className="font-tajawal-bold text-[15px] leading-[21px] text-primary">
+              <Text className="font-tajawal-bold text-[15px] leading-[21px] text-action">
                 {"تفضيلات الإشعارات والأوقات  ‹"}
               </Text>
             </Pressable>
 
             {groups.map((g) => (
               <View key={g.key} className="gap-2">
-                <Text className="font-tajawal-bold text-sm leading-5 text-ink">
+                <Text className="font-tajawal-bold text-sm leading-5 text-text-primary">
                   {formatDayMonthYear(g.date)}
                 </Text>
                 {g.items.map((n) => (
@@ -127,13 +127,13 @@ export function NotificationsScreen() {
                 onPress={() => markAllNotificationsRead(unread.map((n) => n.id)).catch(() => {})}
                 className="active:opacity-60"
               >
-                <Text className="font-tajawal-bold text-[15px] leading-[21px] text-primary">
+                <Text className="font-tajawal-bold text-[15px] leading-[21px] text-action">
                   تمييز الكل كمقروء
                 </Text>
               </Pressable>
             ) : null}
 
-            <Text className="font-tajawal text-[13px] leading-[18px] text-muted">
+            <Text className="font-tajawal text-[13px] leading-[18px] text-text-secondary">
               تظهر هنا التذكيرات التي وصلتك على جهازك.
             </Text>
           </View>

@@ -82,7 +82,7 @@ export function PlanRemindersScreen() {
 
         {enabled ? (
           <>
-            <Text className="mt-6 font-tajawal-medium text-sm text-ink">أريد تذكيرًا بمتابعة:</Text>
+            <Text className="mt-6 font-tajawal-medium text-sm text-text-primary">أريد تذكيرًا بمتابعة:</Text>
             <View className="mt-3 flex-row gap-[11px]">
               {REMINDER_CATEGORIES.map((c) => {
                 const selected = category === c.value;
@@ -93,11 +93,11 @@ export function PlanRemindersScreen() {
                     accessibilityRole="radio"
                     accessibilityState={{ selected }}
                     className={`h-11 flex-1 items-center justify-center rounded-xl border ${
-                      selected ? "border-primary bg-soft" : "border-line bg-white"
+                      selected ? "border-action bg-surface-soft" : "border-border bg-white"
                     }`}
                   >
                     <Text
-                      className={`text-[15px] text-ink ${
+                      className={`text-[15px] text-text-primary ${
                         selected ? "font-tajawal-bold" : "font-tajawal"
                       }`}
                     >
@@ -117,15 +117,15 @@ export function PlanRemindersScreen() {
                   >
                     <Ionicons name="notifications-outline" size={24} color="#173a63" />
                     <View className="flex-1">
-                      <Text className="font-tajawal-medium text-[17px] leading-6 text-ink">
+                      <Text className="font-tajawal-medium text-[17px] leading-6 text-text-primary">
                         {categoryTitle(r.category)}
                       </Text>
-                      <Text className="mt-1 font-tajawal text-sm text-muted">
+                      <Text className="mt-1 font-tajawal text-sm text-text-secondary">
                         {`${timeLabel(r.time)} · من اختيارك`}
                       </Text>
                     </View>
                     <Pressable onPress={() => handleDelete(r.id)} hitSlop={10}>
-                      <Text className="font-tajawal-medium text-sm text-error">حذف</Text>
+                      <Text className="font-tajawal-medium text-sm text-danger">حذف</Text>
                     </Pressable>
                   </View>
                 ))}
@@ -135,17 +135,17 @@ export function PlanRemindersScreen() {
             <View className={reminders.length > 0 ? "mt-6" : "mt-8"}>
               <Button variant="secondary" title="إضافة تذكير" onPress={() => setSheetOpen(true)} />
             </View>
-            <Text className="mt-3.5 font-tajawal text-sm text-muted">
+            <Text className="mt-3.5 font-tajawal text-sm text-text-secondary">
               تذكير الدواء يأتي فقط من الوقت الذي أدخلته في صفحة الدواء. لا نضيف مواعيد علاج تلقائيًا.
             </Text>
           </>
         ) : (
-          <View className="mt-10 h-[200px] items-center rounded-2xl bg-soft px-5 pt-[22px]">
+          <View className="mt-10 h-[200px] items-center rounded-2xl bg-surface-soft px-5 pt-[22px]">
             <Ionicons name="heart-outline" size={24} color="#173a63" />
-            <Text className="mt-[22px] text-center font-tajawal-medium text-[23px] leading-8 text-ink">
+            <Text className="mt-[22px] text-center font-tajawal-medium text-[23px] leading-8 text-text-primary">
               لا توجد تذكيرات مفعّلة
             </Text>
-            <Text className="mt-[15px] text-center font-tajawal text-base leading-[22px] text-muted">
+            <Text className="mt-[15px] text-center font-tajawal text-base leading-[22px] text-text-secondary">
               لن نرسل إشعارات متابعة. القرار لك دائمًا.
             </Text>
           </View>

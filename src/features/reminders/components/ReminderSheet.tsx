@@ -47,13 +47,13 @@ export function ReminderSheet({ visible, categoryTitle, onSave, onClose }: Props
 
   return (
     <BottomSheet visible={visible} onClose={onClose}>
-      <Text className="font-tajawal-medium text-2xl leading-[34px] text-ink">تذكير من اختيارك</Text>
+      <Text className="font-tajawal-medium text-2xl leading-[34px] text-text-primary">تذكير من اختيارك</Text>
       <Pressable
         onPress={onClose}
         className="absolute h-11 w-20 items-center justify-center active:opacity-60"
         style={{ left: 12, top: 12 }}
       >
-        <Text className="font-tajawal-bold text-sm text-primary">إلغاء</Text>
+        <Text className="font-tajawal-bold text-sm text-action">إلغاء</Text>
       </Pressable>
 
       <View className="mt-[22px]">
@@ -73,8 +73,8 @@ export function ReminderSheet({ visible, categoryTitle, onSave, onClose }: Props
               onPress={() => setPeriod(period === "am" ? "pm" : "am")}
               className="h-11 items-center justify-center"
             >
-              <View className="rounded-full bg-soft px-3 py-1.5">
-                <Text className="font-tajawal-bold text-sm text-ink">
+              <View className="rounded-full bg-surface-soft px-3 py-1.5">
+                <Text className="font-tajawal-bold text-sm text-text-primary">
                   {period === "am" ? "صباحًا" : "مساءً"}
                 </Text>
               </View>
@@ -83,7 +83,7 @@ export function ReminderSheet({ visible, categoryTitle, onSave, onClose }: Props
         />
       </View>
 
-      {error ? <Text className="mt-[11px] font-tajawal text-sm text-error">{error}</Text> : null}
+      {error ? <Text className="mt-[11px] font-tajawal text-sm text-danger">{error}</Text> : null}
 
       <View className="mt-7">
         <Button title="حفظ التذكير" onPress={handleSave} loading={saving} />

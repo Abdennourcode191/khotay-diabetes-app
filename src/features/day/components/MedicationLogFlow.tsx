@@ -35,9 +35,9 @@ const pad = (n: number) => String(n).padStart(2, "0");
 function FeedbackHeader({ icon, title, subtitle }: { icon: ReactNode; title: string; subtitle: string }) {
   return (
     <View className="items-center">
-      <View className="h-16 w-16 items-center justify-center rounded-full bg-soft">{icon}</View>
-      <Text className="mt-[22px] text-center font-tajawal-bold text-[23px] leading-8 text-ink">{title}</Text>
-      <Text className="mt-4 text-center font-tajawal text-base leading-[22px] text-muted">{subtitle}</Text>
+      <View className="h-16 w-16 items-center justify-center rounded-full bg-surface-soft">{icon}</View>
+      <Text className="mt-[22px] text-center font-tajawal-bold text-[23px] leading-8 text-text-primary">{title}</Text>
+      <Text className="mt-4 text-center font-tajawal text-base leading-[22px] text-text-secondary">{subtitle}</Text>
     </View>
   );
 }
@@ -102,23 +102,23 @@ export function MedicationLogFlow({ visible, medication, startAt, onClose, onDon
 
   const close = () => (step === "taken" || step === "postponed" ? onDone() : onClose());
   const errorText = error ? (
-    <Text className="mt-3 font-tajawal text-sm text-error">{error}</Text>
+    <Text className="mt-3 font-tajawal text-sm text-danger">{error}</Text>
   ) : null;
 
   return (
     <BottomSheet visible={visible} onClose={close} tone="white" handle>
       {step === "choose" ? (
         <>
-          <Text className="mt-3.5 font-tajawal-bold text-[25px] leading-[35px] text-ink">
+          <Text className="mt-3.5 font-tajawal-bold text-[25px] leading-[35px] text-text-primary">
             تسجيل متابعة الدواء
           </Text>
-          <Text className="mt-[9px] font-tajawal text-base leading-[22px] text-muted">
+          <Text className="mt-[9px] font-tajawal text-base leading-[22px] text-text-secondary">
             دوّن ما حدث، دون تغيير خطتك.
           </Text>
 
-          <View className="mt-7 min-h-[92px] justify-center rounded-2xl bg-soft px-5 py-3.5">
-            <Text className="font-tajawal-bold text-lg leading-[25px] text-ink">{medication.name}</Text>
-            <Text className="mt-2 font-tajawal text-[15px] text-muted">الجدول كما أدخلته من وصفتي</Text>
+          <View className="mt-7 min-h-[92px] justify-center rounded-2xl bg-surface-soft px-5 py-3.5">
+            <Text className="font-tajawal-bold text-lg leading-[25px] text-text-primary">{medication.name}</Text>
+            <Text className="mt-2 font-tajawal text-[15px] text-text-secondary">الجدول كما أدخلته من وصفتي</Text>
           </View>
 
           <View className="mt-6 gap-3">
@@ -127,7 +127,7 @@ export function MedicationLogFlow({ visible, medication, startAt, onClose, onDon
             <Button variant="secondary" title="لم آخذه هذه المرة" onPress={() => setStep("skipped")} />
           </View>
           {errorText}
-          <Text className="mt-[17px] text-center font-tajawal text-sm text-muted">
+          <Text className="mt-[17px] text-center font-tajawal text-sm text-text-secondary">
             يمكنك إضافة ملاحظة في الخطوة التالية.
           </Text>
           <View className="mt-[19px]">
@@ -138,8 +138,8 @@ export function MedicationLogFlow({ visible, medication, startAt, onClose, onDon
 
       {step === "postpone" ? (
         <>
-          <Text className="mt-1.5 font-tajawal-bold text-2xl leading-[34px] text-ink">ذكّرني لاحقًا</Text>
-          <Text className="mt-3.5 font-tajawal text-base leading-[22px] text-muted">
+          <Text className="mt-1.5 font-tajawal-bold text-2xl leading-[34px] text-text-primary">ذكّرني لاحقًا</Text>
+          <Text className="mt-3.5 font-tajawal text-base leading-[22px] text-text-secondary">
             اختر وقت التذكير التالي. لا يغيّر ذلك جدول وصفتك.
           </Text>
           <View className="mt-7 gap-3">
@@ -157,7 +157,7 @@ export function MedicationLogFlow({ visible, medication, startAt, onClose, onDon
             <Button title="تأكيد التأجيل" onPress={confirmPostpone} loading={saving} />
           </View>
           <Pressable onPress={onClose} disabled={saving} className="h-11 items-center justify-center active:opacity-60">
-            <Text className="font-tajawal-bold text-sm text-primary">إلغاء</Text>
+            <Text className="font-tajawal-bold text-sm text-action">إلغاء</Text>
           </Pressable>
         </>
       ) : null}
@@ -192,7 +192,7 @@ export function MedicationLogFlow({ visible, medication, startAt, onClose, onDon
             title="تأجّل التذكير"
             subtitle={`${medication.name} · ${DELAYS.find((d) => d.value === delay)?.label}`}
           />
-          <Text className="mt-10 text-center font-tajawal-medium text-[17px] leading-6 text-ink">
+          <Text className="mt-10 text-center font-tajawal-medium text-[17px] leading-6 text-text-primary">
             {`الموعد الجديد: ${timeLabel(newTime)}`}
           </Text>
           <View className="mt-[42px]">
@@ -217,7 +217,7 @@ export function MedicationLogFlow({ visible, medication, startAt, onClose, onDon
               onChangeText={setNote}
             />
           </View>
-          <Text className="mt-3.5 text-center font-tajawal text-sm text-muted">
+          <Text className="mt-3.5 text-center font-tajawal text-sm text-text-secondary">
             لا يغيّر هذا التسجيل تعليمات خطتك.
           </Text>
           {errorText}

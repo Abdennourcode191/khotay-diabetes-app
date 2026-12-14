@@ -66,10 +66,10 @@ export function DailyNotesScreen() {
         }}
       >
         <BackButton fallback="/my-day" />
-        <Text className="mt-2.5 font-tajawal-bold text-[28px] leading-[39px] text-ink">
+        <Text className="mt-2.5 font-tajawal-bold text-[28px] leading-[39px] text-text-primary">
           ملاحظات يومي
         </Text>
-        <Text className="mt-[7px] font-tajawal text-base leading-[22px] text-muted">
+        <Text className="mt-[7px] font-tajawal text-base leading-[22px] text-text-secondary">
           {formatLongDate(new Date())}
         </Text>
 
@@ -83,7 +83,7 @@ export function DailyNotesScreen() {
           />
         </View>
 
-        <Text className="mt-[30px] font-tajawal-medium text-base leading-[22px] text-ink">
+        <Text className="mt-[30px] font-tajawal-medium text-base leading-[22px] text-text-primary">
           سياق الملاحظة · اختياري
         </Text>
         <View className="mt-4 flex-row gap-2">
@@ -95,13 +95,13 @@ export function DailyNotesScreen() {
                 onPress={() => setTag(selected ? null : t.value)}
                 accessibilityRole="radio"
                 accessibilityState={{ selected }}
-                className={`h-[42px] flex-1 items-center justify-center rounded-xl border border-line ${
-                  selected ? "bg-soft" : "bg-white"
+                className={`h-[42px] flex-1 items-center justify-center rounded-xl border border-border ${
+                  selected ? "bg-surface-soft" : "bg-white"
                 }`}
               >
                 <Text
                   className={`font-tajawal-medium text-[15px] ${
-                    selected ? "text-primary" : "text-muted"
+                    selected ? "text-action" : "text-text-secondary"
                   }`}
                 >
                   {t.label}
@@ -111,14 +111,14 @@ export function DailyNotesScreen() {
           })}
         </View>
 
-        <Text className="mt-[26px] font-tajawal text-sm text-muted">
+        <Text className="mt-[26px] font-tajawal text-sm text-text-secondary">
           تُحفظ الملاحظة عند اختيار «حفظ الملاحظة»
         </Text>
-        <Text className="mt-7 font-tajawal text-base leading-[22px] text-muted">
+        <Text className="mt-7 font-tajawal text-base leading-[22px] text-text-secondary">
           مساحة لك، يمكنك تركها فارغة أو العودة إليها لاحقًا.
         </Text>
 
-        {error ? <Text className="mt-3 font-tajawal text-sm text-error">{error}</Text> : null}
+        {error ? <Text className="mt-3 font-tajawal text-sm text-danger">{error}</Text> : null}
 
         <View className="mt-10">
           <Button

@@ -17,9 +17,9 @@ export function PeriodToggle({ value, onChange }: { value: Period; onChange: (p:
             onPress={() => onChange(o.key)}
             accessibilityRole="radio"
             accessibilityState={{ selected }}
-            className={`flex-1 rounded-2xl px-4 py-2.5 ${selected ? "bg-soft" : "bg-white"}`}
+            className={`flex-1 rounded-2xl px-4 py-2.5 ${selected ? "bg-surface-soft" : "bg-white"}`}
           >
-            <Text className={`font-tajawal-bold text-base leading-[22px] ${selected ? "text-primary" : "text-muted"}`}>
+            <Text className={`font-tajawal-bold text-base leading-[22px] ${selected ? "text-action" : "text-text-secondary"}`}>
               {o.label}
             </Text>
           </Pressable>

@@ -41,26 +41,26 @@ export function MeasurementsLogScreen() {
       >
         <View className="flex-row items-start gap-3">
           <BackButton fallback="/my-data" />
-          <Text className="mt-1.5 flex-1 font-tajawal-bold text-[26px] leading-[34px] text-ink">
+          <Text className="mt-1.5 flex-1 font-tajawal-bold text-[26px] leading-[34px] text-text-primary">
             {isEmpty ? "لا توجد قياسات" : "سجل القياسات"}
           </Text>
         </View>
 
         {error ? (
           <View className="mt-8 gap-3">
-            <Text className="font-tajawal text-base leading-[22px] text-muted">
+            <Text className="font-tajawal text-base leading-[22px] text-text-secondary">
               تعذر تحميل سجل القياسات. تحقق من اتصالك وحاول مجددًا.
             </Text>
             <Button title="العودة إلى بياناتي" onPress={() => router.replace("/my-data")} />
           </View>
         ) : isEmpty ? (
           <View className="mt-8 gap-3">
-            <View className="h-[200px] items-center rounded-2xl bg-soft px-5 pt-[22px]">
+            <View className="h-[200px] items-center rounded-2xl bg-surface-soft px-5 pt-[22px]">
               <Ionicons name="heart-outline" size={24} color="#173a63" />
-              <Text className="mt-[22px] text-center font-tajawal-medium text-[23px] leading-8 text-ink">
+              <Text className="mt-[22px] text-center font-tajawal-medium text-[23px] leading-8 text-text-primary">
                 {onlyToday ? "لا توجد قياسات اليوم" : "لا توجد قياسات سابقة"}
               </Text>
-              <Text className="mt-[15px] text-center font-tajawal text-base leading-[22px] text-muted">
+              <Text className="mt-[15px] text-center font-tajawal text-base leading-[22px] text-text-secondary">
                 {`اليوم، ${formatDayMonth(today)}. أضف قراءتك الأولى.`}
               </Text>
             </View>
@@ -73,10 +73,10 @@ export function MeasurementsLogScreen() {
           </View>
         ) : (
           <View className="mt-8">
-            <Text className="font-tajawal-bold text-[17px] leading-6 text-ink">
+            <Text className="font-tajawal-bold text-[17px] leading-6 text-text-primary">
               {`${onlyToday ? "اليوم" : formatRange(weekStart, today)} · ${readingsText(shown.length)}`}
             </Text>
-            <Text className="mt-1.5 font-tajawal text-[13px] leading-[18px] text-muted">
+            <Text className="mt-1.5 font-tajawal text-[13px] leading-[18px] text-text-secondary">
               {sharedContext ? `mg/dL · جميع القراءات ${sharedContext}` : "mg/dL"}
             </Text>
 

@@ -28,48 +28,48 @@ export function MeasurementDetailsScreen() {
       >
         <View className="flex-row items-start gap-3">
           <BackButton fallback="/measurements" />
-          <Text className="mt-1.5 flex-1 font-tajawal-bold text-[26px] leading-[34px] text-ink">
+          <Text className="mt-1.5 flex-1 font-tajawal-bold text-[26px] leading-[34px] text-text-primary">
             تفاصيل القياس
           </Text>
         </View>
 
         {error ? (
           <View className="mt-8 gap-3">
-            <Text className="font-tajawal text-base leading-[22px] text-muted">
+            <Text className="font-tajawal text-base leading-[22px] text-text-secondary">
               تعذر تحميل تفاصيل القياس. تحقق من اتصالك وحاول مجددًا.
             </Text>
             <Button title="العودة إلى سجل القياسات" onPress={backToLog} />
           </View>
         ) : !loading && !record ? (
           <View className="mt-8 gap-3">
-            <Text className="font-tajawal text-base leading-[22px] text-muted">
+            <Text className="font-tajawal text-base leading-[22px] text-text-secondary">
               لم نجد هذه القراءة. ربما لم تعد محفوظة.
             </Text>
             <Button title="العودة إلى سجل القياسات" onPress={backToLog} />
           </View>
         ) : record ? (
           <View className="mt-8 gap-3">
-            <View className="gap-1.5 rounded-2xl bg-soft px-4 py-3.5">
-              <Text className="font-tajawal-bold text-base leading-[22px] text-ink">قراءة السكر</Text>
-              <Text className="font-tajawal-bold text-4xl leading-[50px] text-primary">
+            <View className="gap-1.5 rounded-2xl bg-surface-soft px-4 py-3.5">
+              <Text className="font-tajawal-bold text-base leading-[22px] text-text-primary">قراءة السكر</Text>
+              <Text className="font-tajawal-bold text-4xl leading-[50px] text-action">
                 {`${record.value} ${record.unit}`}
               </Text>
-              <Text className="font-tajawal text-[15px] leading-[21px] text-muted">
+              <Text className="font-tajawal text-[15px] leading-[21px] text-text-secondary">
                 {`${formatDayMonthYear(record.measuredAt)} · ${timeLabel(toHHmm(record.measuredAt))}`}
               </Text>
             </View>
 
             <View className="gap-1.5 rounded-2xl bg-white px-4 py-3.5">
-              <Text className="font-tajawal-bold text-[17px] leading-6 text-ink">سياق القراءة</Text>
-              <Text className="font-tajawal text-base leading-[22px] text-ink">
+              <Text className="font-tajawal-bold text-[17px] leading-6 text-text-primary">سياق القراءة</Text>
+              <Text className="font-tajawal text-base leading-[22px] text-text-primary">
                 {record.context ?? "لم تضف سياقًا"}
               </Text>
-              <Text className="font-tajawal text-sm leading-5 text-muted">
+              <Text className="font-tajawal text-sm leading-5 text-text-secondary">
                 المصدر: إدخال يدوي من جهاز القياس
               </Text>
             </View>
 
-            <Text className="font-tajawal text-sm leading-5 text-muted">
+            <Text className="font-tajawal text-sm leading-5 text-text-secondary">
               وصف للسجل فقط، دون تفسير طبي أو توصيات علاجية.
             </Text>
 

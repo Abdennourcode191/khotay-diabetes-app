@@ -65,11 +65,11 @@ export function NotificationSettingsScreen() {
         <ScreenHeader title="تفضيلات الإشعارات" fallback="/my-data" />
 
         <View className="mt-8 gap-3">
-          <Text className="font-tajawal text-sm leading-5 text-muted">
+          <Text className="font-tajawal text-sm leading-5 text-text-secondary">
             اضغط الفئة لتفعيلها أو إيقافها.
           </Text>
           {profile?.reminderPreference?.enabled === false ? (
-            <Text className="font-tajawal text-sm leading-5 text-primary">
+            <Text className="font-tajawal text-sm leading-5 text-action">
               التذكيرات متوقفة حاليًا من خطتك. فعّلها من «إدارة أوقات التذكير».
             </Text>
           ) : null}
@@ -84,11 +84,11 @@ export function NotificationSettingsScreen() {
                 accessibilityState={{ checked: on }}
                 className="gap-1.5 rounded-2xl bg-white px-4 py-2.5 active:opacity-80"
               >
-                <Text className="font-tajawal-bold text-base leading-[22px] text-ink">
+                <Text className="font-tajawal-bold text-base leading-[22px] text-text-primary">
                   {item.title}
                 </Text>
                 <Text
-                  className={`font-tajawal text-sm leading-5 ${on ? "text-primary" : "text-muted"}`}
+                  className={`font-tajawal text-sm leading-5 ${on ? "text-action" : "text-text-secondary"}`}
                 >
                   {on ? "مفعّل" : "متوقف"}
                 </Text>
@@ -104,11 +104,11 @@ export function NotificationSettingsScreen() {
               router.push("/plan-reminders");
             }}
           />
-          <Text className="font-tajawal text-[13px] leading-[18px] text-muted">
+          <Text className="font-tajawal text-[13px] leading-[18px] text-text-secondary">
             الأوقات تخص التذكير فقط، وليست مواعيد علاج مقترحة.
           </Text>
 
-          {error ? <Text className="font-tajawal text-sm text-error">{error}</Text> : null}
+          {error ? <Text className="font-tajawal text-sm text-danger">{error}</Text> : null}
           <Button title="حفظ التفضيلات" onPress={save} loading={saving} />
           <Button variant="secondary" title="إلغاء دون حفظ" onPress={() => router.back()} />
         </View>

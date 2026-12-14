@@ -64,12 +64,12 @@ export function MedicationsScreen() {
       >
         {isEmpty ? (
           <View className="mt-[42px]">
-            <View className="h-[200px] items-center rounded-2xl bg-soft px-5 pt-[22px]">
+            <View className="h-[200px] items-center rounded-2xl bg-surface-soft px-5 pt-[22px]">
               <Ionicons name="heart-outline" size={24} color="#173a63" />
-              <Text className="mt-[22px] text-center font-tajawal-medium text-[23px] leading-8 text-ink">
+              <Text className="mt-[22px] text-center font-tajawal-medium text-[23px] leading-8 text-text-primary">
                 لا توجد أدوية مضافة بعد
               </Text>
-              <Text className="mt-[15px] text-center font-tajawal text-base leading-[22px] text-muted">
+              <Text className="mt-[15px] text-center font-tajawal text-base leading-[22px] text-text-secondary">
                 ستظهر هنا المعلومات التي تدخلها من وصفتك.
               </Text>
             </View>
@@ -84,8 +84,8 @@ export function MedicationsScreen() {
         ) : (
           <View className="mt-2.5">
             {showBanner ? (
-              <View className="mb-5 h-[34px] justify-center rounded-[10px] bg-soft px-3">
-                <Text className="font-tajawal-bold text-[15px] text-primary">✓  تمت إضافة الدواء</Text>
+              <View className="mb-5 h-[34px] justify-center rounded-[10px] bg-surface-soft px-3">
+                <Text className="font-tajawal-bold text-[15px] text-action">✓  تمت إضافة الدواء</Text>
               </View>
             ) : null}
 
@@ -107,7 +107,7 @@ export function MedicationsScreen() {
                 onPress={() => router.push("/add-medication")}
               />
             </View>
-            <Text className="mt-7 font-tajawal text-[15px] leading-[21px] text-muted">
+            <Text className="mt-7 font-tajawal text-[15px] leading-[21px] text-text-secondary">
               هذه معلوماتك المنقولة من وصفتك، وليست توصية علاجية من تالو.
             </Text>
           </View>

@@ -39,7 +39,7 @@ export function InsightsFrame({
         <ScreenHeader title={title} small={small} fallback={fallback} />
         <View className="mt-8 gap-3">
           <PeriodToggle value={period} onChange={onPeriodChange} />
-          <Text className="font-tajawal-bold text-sm leading-5 text-ink">{rangeLabel}</Text>
+          <Text className="font-tajawal-bold text-sm leading-5 text-text-primary">{rangeLabel}</Text>
           {children}
         </View>
       </ScrollView>

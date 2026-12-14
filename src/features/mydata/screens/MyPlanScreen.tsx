@@ -48,22 +48,22 @@ export function MyPlanScreen() {
 
         {planReady ? (
           <View className="mt-8 gap-3">
-            <View className="gap-1.5 rounded-2xl bg-soft px-4 py-3.5">
-              <Text className="font-tajawal-bold text-[19px] leading-[27px] text-ink">
+            <View className="gap-1.5 rounded-2xl bg-surface-soft px-4 py-3.5">
+              <Text className="font-tajawal-bold text-[19px] leading-[27px] text-text-primary">
                 خطة المتابعة الحالية
               </Text>
-              <Text className="font-tajawal-bold text-lg leading-[25px] text-ink">
+              <Text className="font-tajawal-bold text-lg leading-[25px] text-text-primary">
                 {medications.length > 0
                   ? medications.map((m) => m.name).join("، ")
                   : "لا توجد أدوية في خطتك"}
               </Text>
               {medications.length > 0 ? (
-                <Text className="font-tajawal text-sm leading-5 text-muted">
+                <Text className="font-tajawal text-sm leading-5 text-text-secondary">
                   الجدول كما أدخلته من وصفتي
                 </Text>
               ) : null}
-              <Text className="font-tajawal-bold text-[13px] leading-[18px] text-ink">تذكيرات الخطة</Text>
-              <Text className="font-tajawal text-[13px] leading-[18px] text-muted">
+              <Text className="font-tajawal-bold text-[13px] leading-[18px] text-text-primary">تذكيرات الخطة</Text>
+              <Text className="font-tajawal text-[13px] leading-[18px] text-text-secondary">
                 {remindersSummary(profile?.reminderPreference?.enabled ?? true, reminders, medications)}
               </Text>
             </View>
@@ -89,18 +89,18 @@ export function MyPlanScreen() {
               onPress={() => edit("/plan-reminders")}
             />
 
-            <Text className="font-tajawal text-[13px] leading-[18px] text-muted">
+            <Text className="font-tajawal text-[13px] leading-[18px] text-text-secondary">
               التطبيق يسجل وصفتك، ولا يغير العلاج.
             </Text>
           </View>
         ) : (
           <View className="mt-8 gap-3">
-            <View className="h-[200px] items-center rounded-2xl bg-soft px-5 pt-[22px]">
+            <View className="h-[200px] items-center rounded-2xl bg-surface-soft px-5 pt-[22px]">
               <Ionicons name="heart-outline" size={24} color="#173a63" />
-              <Text className="mt-[22px] text-center font-tajawal-medium text-[23px] leading-8 text-ink">
+              <Text className="mt-[22px] text-center font-tajawal-medium text-[23px] leading-8 text-text-primary">
                 خطتك حين تكون مستعدًا
               </Text>
-              <Text className="mt-[15px] text-center font-tajawal text-base leading-[22px] text-muted">
+              <Text className="mt-[15px] text-center font-tajawal text-base leading-[22px] text-text-secondary">
                 يمكنك متابعة السكر والنشاط دون خطة.
               </Text>
             </View>

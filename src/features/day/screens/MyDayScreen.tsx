@@ -82,15 +82,15 @@ export function MyDayScreen() {
           paddingBottom: 24,
         }}
       >
-        <Text className="font-tajawal-bold text-[32px] leading-[45px] text-ink">
+        <Text className="font-tajawal-bold text-[32px] leading-[45px] text-text-primary">
           {firstName ? `${greeting}، ${firstName}` : greeting}
         </Text>
-        <Text className="mt-[3px] font-tajawal text-sm text-muted">{formatLongDate(now)}</Text>
+        <Text className="mt-[3px] font-tajawal text-sm text-text-secondary">{formatLongDate(now)}</Text>
 
         <View className="mt-[18px] gap-4">
           {banner ? (
-            <View className="h-[34px] justify-center rounded-[10px] bg-soft px-3">
-              <Text className="font-tajawal-bold text-[15px] text-primary">{banner}</Text>
+            <View className="h-[34px] justify-center rounded-[10px] bg-surface-soft px-3">
+              <Text className="font-tajawal-bold text-[15px] text-action">{banner}</Text>
             </View>
           ) : null}
 
@@ -99,9 +99,9 @@ export function MyDayScreen() {
               tone="soft"
               minHeight={132}
               title="ابدأ بما يناسب يومك"
-              titleClass="font-tajawal-bold text-[20px] leading-7 text-ink"
+              titleClass="font-tajawal-bold text-[20px] leading-7 text-text-primary"
               subtitle="يمكنك التسجيل الآن، وإعداد خطة متابعتك في وقت لاحق."
-              subtitleClass="mt-3.5 font-tajawal text-base leading-[22px] text-muted"
+              subtitleClass="mt-3.5 font-tajawal text-base leading-[22px] text-text-secondary"
               onPress={() => router.push("/doctor-instructions")}
             />
           ) : (
@@ -130,7 +130,7 @@ export function MyDayScreen() {
               icon={<MaterialCommunityIcons name="pill" size={24} color="#173a63" />}
               title={medications.length === 1 ? medications[0].name : `${medications.length} أدوية`}
               subtitle="الجدول كما أدخلته من وصفتي"
-              subtitleClass="mt-2 font-tajawal text-[15px] leading-[21px] text-muted"
+              subtitleClass="mt-2 font-tajawal text-[15px] leading-[21px] text-text-secondary"
               detail={medicationDetail}
               onPress={() => router.push("/medication-follow-up")}
             />
@@ -139,7 +139,7 @@ export function MyDayScreen() {
               minHeight={126}
               title="خطتك، عندما تكون جاهزًا"
               subtitle="أضف معلومات طبيبك وأدويتك يدويًا، أو تابع يومك دونها الآن."
-              subtitleClass="mt-3 font-tajawal text-base leading-[22px] text-muted"
+              subtitleClass="mt-3 font-tajawal text-base leading-[22px] text-text-secondary"
               onPress={() => router.push("/doctor-instructions")}
             />
           ) : null}
@@ -151,9 +151,9 @@ export function MyDayScreen() {
             icon={<MaterialCommunityIcons name="pulse" size={24} color="#173a63" />}
             iconTop={14}
             title="النشاط والعادات"
-            titleClass="font-tajawal-bold text-[17px] leading-6 text-ink"
+            titleClass="font-tajawal-bold text-[17px] leading-6 text-text-primary"
             subtitle={lifestyleText}
-            subtitleClass="mt-1 font-tajawal text-sm leading-5 text-muted"
+            subtitleClass="mt-1 font-tajawal text-sm leading-5 text-text-secondary"
             onPress={() => router.push("/log-activity")}
           />
 
@@ -164,13 +164,13 @@ export function MyDayScreen() {
               icon={<Ionicons name="notifications-outline" size={24} color="#173a63" />}
               iconTop={10}
               title={`تذكيرك القادم · ${timeLabel(upcoming.time)}`}
-              titleClass="font-tajawal-medium text-base leading-[22px] text-ink"
+              titleClass="font-tajawal-medium text-base leading-[22px] text-text-primary"
               subtitle={`${upcoming.label} · وقت اخترته أنت`}
-              subtitleClass="mt-1 font-tajawal text-sm leading-5 text-muted"
+              subtitleClass="mt-1 font-tajawal text-sm leading-5 text-text-secondary"
             />
           ) : (
-            <View className="min-h-16 justify-center rounded-2xl border border-line bg-white px-5">
-              <Text className="font-tajawal-medium text-base text-muted">لا توجد تذكيرات مفعّلة</Text>
+            <View className="min-h-16 justify-center rounded-2xl border border-border bg-white px-5">
+              <Text className="font-tajawal-medium text-base text-text-secondary">لا توجد تذكيرات مفعّلة</Text>
             </View>
           )}
         </View>
@@ -179,12 +179,12 @@ export function MyDayScreen() {
           onPress={() => router.push("/daily-notes")}
           className="mt-1 h-11 justify-center active:opacity-60"
         >
-          <Text className="font-tajawal-bold text-base text-primary">ملاحظة سريعة</Text>
+          <Text className="font-tajawal-bold text-base text-action">ملاحظة سريعة</Text>
         </Pressable>
 
         {/* TEMPORARY: the real sign-out will live in Settings */}
         <Pressable onPress={() => signOutUser()} className="mt-4 items-center active:opacity-60">
-          <Text className="font-tajawal text-sm text-muted">تسجيل الخروج (مؤقت)</Text>
+          <Text className="font-tajawal text-sm text-text-secondary">تسجيل الخروج (مؤقت)</Text>
         </Pressable>
       </ScrollView>
     </MainScreen>

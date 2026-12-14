@@ -13,12 +13,12 @@ export function ConsentCheckbox({ checked, onToggle }: Props) {
     >
       <View
         className={`mt-1 h-[22px] w-[22px] items-center justify-center rounded-md border ${
-          checked ? "border-ink bg-ink" : "border-[#adc2b5] bg-white"
+          checked ? "border-text-primary bg-text-primary" : "border-outline bg-white"
         }`}
       >
         {checked ? <Ionicons name="checkmark" size={16} color="#ffffff" /> : null}
       </View>
-      <Text className="flex-1 font-tajawal text-sm leading-[19.6px] text-muted">
+      <Text className="flex-1 font-tajawal text-sm leading-[19.6px] text-text-secondary">
         {"أوافق على شروط الاستخدام،\nوأقرّ باطلاعي على إشعار الخصوصية."}
       </Text>
     </Pressable>

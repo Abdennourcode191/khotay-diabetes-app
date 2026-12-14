@@ -54,35 +54,35 @@ export function RemindersScreen() {
           onPress={() => setEnabled(!enabled)}
           accessibilityRole="switch"
           accessibilityState={{ checked: enabled }}
-          className="mt-2 h-20 flex-row items-center gap-3.5 rounded-[20px] bg-soft px-[18px]"
+          className="mt-2 h-20 flex-row items-center gap-3.5 rounded-[20px] bg-surface-soft px-[18px]"
         >
           <Ionicons name="notifications-outline" size={28} color="#173a63" />
           <View className="flex-1">
-            <Text className="font-tajawal-medium text-[17px] leading-6 text-ink">متابعة يومية</Text>
-            <Text className="mt-px font-tajawal text-sm text-muted">تذكير واحد بلطف</Text>
+            <Text className="font-tajawal-medium text-[17px] leading-6 text-text-primary">متابعة يومية</Text>
+            <Text className="mt-px font-tajawal text-sm text-text-secondary">تذكير واحد بلطف</Text>
           </View>
           <Toggle value={enabled} />
         </Pressable>
 
         <View className={enabled ? "" : "opacity-40"} pointerEvents={enabled ? "auto" : "none"}>
-          <Text className="mt-[34px] font-tajawal-medium text-sm text-ink">الوقت المناسب لك</Text>
+          <Text className="mt-[34px] font-tajawal-medium text-sm text-text-primary">الوقت المناسب لك</Text>
           <Pressable
             onPress={() => setSheetOpen(true)}
-            className="mt-3 h-[72px] flex-row items-center justify-between rounded-2xl border border-line bg-white pe-[17px] ps-[21px]"
+            className="mt-3 h-[72px] flex-row items-center justify-between rounded-2xl border border-border bg-white pe-[17px] ps-[21px]"
           >
-            <Text className="font-tajawal-medium text-[28px] leading-[39px] text-ink">
+            <Text className="font-tajawal-medium text-[28px] leading-[39px] text-text-primary">
               {timeLabel}
             </Text>
-            <Ionicons name="chevron-down" size={24} color="#536b87" />
+            <Ionicons name="chevron-down" size={24} color="#4d657c" />
           </Pressable>
-          <Text className="mt-5 font-tajawal text-sm text-muted">
+          <Text className="mt-5 font-tajawal text-sm text-text-secondary">
             حسب توقيتك المحلي. يمكنك تغييره لاحقًا.
           </Text>
         </View>
 
         <View className="mt-[39px] flex-row items-start gap-3">
-          <Ionicons name="shield-checkmark-outline" size={24} color="#536b87" />
-          <Text className="flex-1 font-tajawal text-sm leading-[19.6px] text-muted">
+          <Ionicons name="shield-checkmark-outline" size={24} color="#4d657c" />
+          <Text className="flex-1 font-tajawal text-sm leading-[19.6px] text-text-secondary">
             {"سنطلب إذن الإشعارات فقط\nعندما تكون مستعدًا لتفعيلها."}
           </Text>
         </View>

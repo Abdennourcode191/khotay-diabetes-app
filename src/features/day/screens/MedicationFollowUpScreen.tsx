@@ -70,11 +70,11 @@ export function MedicationFollowUpScreen() {
       >
         <View className="flex-row items-start gap-[18px]">
           <BackButton fallback="/my-day" />
-          <Text className="mt-2 flex-1 font-tajawal-bold text-[32px] leading-[45px] text-ink">
+          <Text className="mt-2 flex-1 font-tajawal-bold text-[32px] leading-[45px] text-text-primary">
             متابعة الأدوية
           </Text>
         </View>
-        <Text className="mt-[3px] font-tajawal text-sm text-muted">
+        <Text className="mt-[3px] font-tajawal text-sm text-text-secondary">
           {medications.length === 0
             ? "أضف ما تختاره من خطتك، عندما تكون مستعدًا"
             : "اتبع فقط ما دوّنته من وصفتك"}
@@ -82,12 +82,12 @@ export function MedicationFollowUpScreen() {
 
         {medications.length === 0 ? (
           <View className="mt-[88px]">
-            <View className="h-[200px] items-center rounded-2xl bg-soft px-5 pt-[22px]">
+            <View className="h-[200px] items-center rounded-2xl bg-surface-soft px-5 pt-[22px]">
               <Ionicons name="heart-outline" size={24} color="#173a63" />
-              <Text className="mt-[22px] text-center font-tajawal-medium text-[23px] leading-8 text-ink">
+              <Text className="mt-[22px] text-center font-tajawal-medium text-[23px] leading-8 text-text-primary">
                 لا توجد أدوية مضافة
               </Text>
-              <Text className="mt-[15px] text-center font-tajawal text-base leading-[22px] text-muted">
+              <Text className="mt-[15px] text-center font-tajawal text-base leading-[22px] text-text-secondary">
                 لم تُضف أدوية إلى خطتك بعد. يمكنك المتابعة دون إضافة أي دواء.
               </Text>
             </View>
@@ -104,9 +104,9 @@ export function MedicationFollowUpScreen() {
               onPress={() => router.replace("/my-day")}
               className="mt-4 h-11 justify-center active:opacity-60"
             >
-              <Text className="font-tajawal-bold text-base text-primary">العودة إلى يومي</Text>
+              <Text className="font-tajawal-bold text-base text-action">العودة إلى يومي</Text>
             </Pressable>
-            <Text className="mt-14 font-tajawal text-[15px] text-muted">
+            <Text className="mt-14 font-tajawal text-[15px] text-text-secondary">
               الإضافة يدوية فقط، وفق المعلومات التي لديك من وصفتك.
             </Text>
           </View>
@@ -130,14 +130,14 @@ export function MedicationFollowUpScreen() {
               ))}
             </View>
 
-            <View className="mt-4 min-h-16 justify-center rounded-2xl bg-soft px-5 py-3">
+            <View className="mt-4 min-h-16 justify-center rounded-2xl bg-surface-soft px-5 py-3">
               {many && selected ? (
-                <Text className="font-tajawal text-sm text-muted">{selected.name}</Text>
+                <Text className="font-tajawal text-sm text-text-secondary">{selected.name}</Text>
               ) : null}
-              <Text className="font-tajawal-medium text-lg text-ink">{`حالة اليوم: ${statusText}`}</Text>
+              <Text className="font-tajawal-medium text-lg text-text-primary">{`حالة اليوم: ${statusText}`}</Text>
             </View>
 
-            {error ? <Text className="mt-3 font-tajawal text-sm text-error">{error}</Text> : null}
+            {error ? <Text className="mt-3 font-tajawal text-sm text-danger">{error}</Text> : null}
 
             <View className="mt-6">
               <Button title="تسجيل متابعة الدواء" onPress={() => {
@@ -159,15 +159,15 @@ export function MedicationFollowUpScreen() {
               onPress={() => router.replace("/my-day")}
               className="mt-4 h-11 justify-center active:opacity-60"
             >
-              <Text className="font-tajawal-bold text-base text-primary">تخطي التسجيل اليوم</Text>
+              <Text className="font-tajawal-bold text-base text-action">تخطي التسجيل اليوم</Text>
             </Pressable>
             <Pressable
               onPress={() => router.push("/plan-review")}
               className="mt-4 h-11 justify-center active:opacity-60"
             >
-              <Text className="font-tajawal-bold text-base text-primary">تعديل خطتي</Text>
+              <Text className="font-tajawal-bold text-base text-action">تعديل خطتي</Text>
             </Pressable>
-            <Text className="mt-4 font-tajawal text-sm leading-5 text-muted">
+            <Text className="mt-4 font-tajawal text-sm leading-5 text-text-secondary">
               يمكنك إضافة ملاحظة عند التسجيل، دون تغيير تعليمات وصفتك.
             </Text>
           </>

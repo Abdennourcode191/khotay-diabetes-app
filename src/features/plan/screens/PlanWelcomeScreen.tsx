@@ -36,7 +36,7 @@ export function PlanWelcomeScreen() {
           paddingBottom: insets.bottom + 25,
         }}
       >
-        <Text className="ps-12 font-tajawal-bold text-xs text-muted">إعداد خطتك</Text>
+        <Text className="ps-12 font-tajawal-bold text-xs text-text-secondary">إعداد خطتك</Text>
 
         <Image
           source={require("../../../../assets/images/plan-illustration.png")}
@@ -44,15 +44,15 @@ export function PlanWelcomeScreen() {
           resizeMode="contain"
         />
 
-        <Text className="mt-[37px] font-tajawal-medium text-[32px] leading-[45px] text-ink">
+        <Text className="mt-[37px] font-tajawal-medium text-[32px] leading-[45px] text-text-primary">
           {"لنرتّب خطة\nمتابعتك معًا"}
         </Text>
-        <Text className="mt-[13px] font-tajawal text-[17px] leading-6 text-muted">
+        <Text className="mt-[13px] font-tajawal text-[17px] leading-6 text-text-secondary">
           أضف الإرشادات التي شاركها معك فريقك الطبي، لتصبح متابعتك اليومية أسهل تنظيمًا.
         </Text>
 
         <View className="flex-1" />
-        {error ? <Text className="mt-[11px] font-tajawal text-sm text-error">{error}</Text> : null}
+        {error ? <Text className="mt-[11px] font-tajawal text-sm text-danger">{error}</Text> : null}
         <View className="mt-8">
           <Button title="إعداد خطتي" onPress={() => router.push("/doctor-instructions")} />
         </View>
@@ -61,7 +61,7 @@ export function PlanWelcomeScreen() {
           disabled={saving}
           className="mt-[22px] items-center active:opacity-60"
         >
-          <Text className="font-tajawal-bold text-[15px] leading-[21px] text-primary">
+          <Text className="font-tajawal-bold text-[15px] leading-[21px] text-action">
             سأفعل ذلك لاحقًا
           </Text>
         </Pressable>

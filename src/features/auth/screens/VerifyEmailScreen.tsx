@@ -90,20 +90,20 @@ export function VerifyEmailScreen() {
       >
         <View className="h-11" />
 
-        <Text className="mt-[26px] font-tajawal-bold text-xs text-muted">
+        <Text className="mt-[26px] font-tajawal-bold text-xs text-text-secondary">
           تحقّق من بريدك
         </Text>
-        <Text className="mt-[13px] font-tajawal-medium text-[32px] leading-[45px] text-ink">
+        <Text className="mt-[13px] font-tajawal-medium text-[32px] leading-[45px] text-text-primary">
           {"رابط صغير،\nلبداية مطمئنة."}
         </Text>
-        <Text className="mt-1.5 font-tajawal text-base leading-[22px] text-muted">
+        <Text className="mt-1.5 font-tajawal text-base leading-[22px] text-text-secondary">
           {"أرسلنا رابط التأكيد إلى\n"}
           {user?.email}
         </Text>
 
-        <View className="mt-[60px] flex-row items-start gap-3 rounded-[20px] bg-soft p-5">
+        <View className="mt-[60px] flex-row items-start gap-3 rounded-[20px] bg-surface-soft p-5">
           <Ionicons name="mail-open-outline" size={28} color="#173a63" />
-          <Text className="flex-1 font-tajawal text-base leading-[22px] text-ink">
+          <Text className="flex-1 font-tajawal text-base leading-[22px] text-text-primary">
             افتح الرابط في رسالة التأكيد، ثم عد إلى تالو واضغط «تأكيد ومتابعة».
           </Text>
         </View>
@@ -112,7 +112,7 @@ export function VerifyEmailScreen() {
           {message ? (
             <Text
               className={`font-tajawal text-sm ${
-                message.kind === "error" ? "text-error" : "text-muted"
+                message.kind === "error" ? "text-danger" : "text-text-secondary"
               }`}
             >
               {message.text}
@@ -145,7 +145,7 @@ export function VerifyEmailScreen() {
         </View>
 
         <View className="flex-1" />
-        <Text className="mt-6 text-center font-tajawal text-sm text-muted">
+        <Text className="mt-6 text-center font-tajawal text-sm text-text-secondary">
           لم تصلك الرسالة؟ تحقّق من البريد غير المرغوب.
         </Text>
       </ScrollView>

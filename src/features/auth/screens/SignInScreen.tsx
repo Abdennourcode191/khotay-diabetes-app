@@ -45,13 +45,13 @@ export function SignInScreen() {
       >
         <BackButton />
 
-        <Text className="mt-[26px] font-tajawal-bold text-xs text-muted">
+        <Text className="mt-[26px] font-tajawal-bold text-xs text-text-secondary">
           أهلًا بعودتك
         </Text>
-        <Text className="mt-[13px] font-tajawal-medium text-[32px] leading-[45px] text-ink">
+        <Text className="mt-[13px] font-tajawal-medium text-[32px] leading-[45px] text-text-primary">
           {"سعداء بعودتك\nإلينا"}
         </Text>
-        <Text className="mt-1.5 font-tajawal text-base text-muted">
+        <Text className="mt-1.5 font-tajawal text-base text-text-secondary">
           سجّل دخولك وتابع من حيث توقفت.
         </Text>
 
@@ -98,11 +98,11 @@ export function SignInScreen() {
         <Pressable
           onPress={() => router.push("/forgot-password")}          style={{ alignSelf: "flex-end", marginEnd: 15, marginTop: 17 }}
         >
-          <Text className="font-tajawal-bold text-sm text-ink">نسيت كلمة المرور؟</Text>
+          <Text className="font-tajawal-bold text-sm text-text-primary">نسيت كلمة المرور؟</Text>
         </Pressable>
 
         {error ? (
-          <Text className="mt-[11px] font-tajawal text-sm text-error">{error}</Text>
+          <Text className="mt-[11px] font-tajawal text-sm text-danger">{error}</Text>
         ) : null}
 
         <View style={{ marginTop: error ? 32 : 41 }}>
@@ -115,14 +115,14 @@ export function SignInScreen() {
         </View>
 
         <View className="mt-9 flex-row justify-center gap-1.5">
-          <Text className="font-tajawal text-[15px] text-muted">جديد في تالو؟</Text>
+          <Text className="font-tajawal text-[15px] text-text-secondary">جديد في تالو؟</Text>
           <Pressable onPress={() => router.replace("/sign-up")}>
-            <Text className="font-tajawal-bold text-[15px] text-ink">أنشئ حسابًا</Text>
+            <Text className="font-tajawal-bold text-[15px] text-text-primary">أنشئ حسابًا</Text>
           </Pressable>
         </View>
 
         <View className="flex-1" />
-        <Text className="mt-6 text-center font-tajawal text-sm text-muted">
+        <Text className="mt-6 text-center font-tajawal text-sm text-text-secondary">
           مساحة خاصة لمتابعتك اليومية.
         </Text>
       </ScrollView>

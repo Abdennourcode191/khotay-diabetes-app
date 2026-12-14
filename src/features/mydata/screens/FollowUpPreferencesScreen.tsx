@@ -54,7 +54,7 @@ export function FollowUpPreferencesScreen() {
         <ScreenHeader title="تفضيلات المتابعة" fallback="/my-data" />
 
         <View className="mt-8 gap-3">
-          <Text className="font-tajawal text-sm leading-5 text-muted">
+          <Text className="font-tajawal text-sm leading-5 text-text-secondary">
             اختر تفضيلاتك؛ لا يغيّر ذلك سجلات اليوم.
           </Text>
 
@@ -68,11 +68,11 @@ export function FollowUpPreferencesScreen() {
                 accessibilityState={{ checked: on }}
                 className="gap-1.5 rounded-2xl bg-white px-4 py-2.5 active:opacity-80"
               >
-                <Text className="font-tajawal-bold text-base leading-[22px] text-ink">
+                <Text className="font-tajawal-bold text-base leading-[22px] text-text-primary">
                   {item.title}
                 </Text>
                 <Text
-                  className={`font-tajawal text-sm leading-5 ${on ? "text-primary" : "text-muted"}`}
+                  className={`font-tajawal text-sm leading-5 ${on ? "text-action" : "text-text-secondary"}`}
                 >
                   {on ? "مفعّل" : "متوقف"}
                 </Text>
@@ -80,7 +80,7 @@ export function FollowUpPreferencesScreen() {
             );
           })}
 
-          {error ? <Text className="font-tajawal text-sm text-error">{error}</Text> : null}
+          {error ? <Text className="font-tajawal text-sm text-danger">{error}</Text> : null}
           <Button title="حفظ التفضيلات" onPress={save} loading={saving} />
           <Button variant="secondary" title="إلغاء دون حفظ" onPress={() => router.back()} />
         </View>

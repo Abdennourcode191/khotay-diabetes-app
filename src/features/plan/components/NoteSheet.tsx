@@ -21,7 +21,7 @@ export function NoteSheet({ visible, value, onSave, onClose }: Props) {
 
   return (
     <BottomSheet visible={visible} onClose={onClose}>
-      <Text className="font-tajawal-medium text-2xl leading-[34px] text-ink">ملاحظة اختيارية</Text>
+      <Text className="font-tajawal-medium text-2xl leading-[34px] text-text-primary">ملاحظة اختيارية</Text>
 
       <View className="mt-[18px]">
         <TextField
@@ -37,7 +37,7 @@ export function NoteSheet({ visible, value, onSave, onClose }: Props) {
         <Button title="حفظ الملاحظة" onPress={() => onSave(text.trim())} />
       </View>
       <Pressable onPress={onClose} className="mt-6 items-center active:opacity-60">
-        <Text className="font-tajawal-bold text-[15px] leading-[21px] text-primary">إلغاء</Text>
+        <Text className="font-tajawal-bold text-[15px] leading-[21px] text-action">إلغاء</Text>
       </Pressable>
     </BottomSheet>
   );

@@ -54,13 +54,13 @@ export function SignUpScreen() {
       >
         <BackButton />
 
-        <Text className="mt-5 font-tajawal-bold text-xs text-muted">
+        <Text className="mt-5 font-tajawal-bold text-xs text-text-secondary">
           خطوتك الأولى تبدأ هنا
         </Text>
-        <Text className="mt-3.5 font-tajawal-medium text-[30px] leading-[42px] text-ink">
+        <Text className="mt-3.5 font-tajawal-medium text-[30px] leading-[42px] text-text-primary">
           أنشئ حسابك
         </Text>
-        <Text className="mt-[11px] font-tajawal text-base text-muted">
+        <Text className="mt-[11px] font-tajawal text-base text-text-secondary">
           خطوات بسيطة، وتجربة تناسبك.
         </Text>
 
@@ -93,7 +93,7 @@ export function SignUpScreen() {
           />
         </View>
 
-        <Text className="mt-[7px] font-tajawal text-sm text-muted">
+        <Text className="mt-[7px] font-tajawal text-sm text-text-secondary">
           استخدم 12 حرفًا على الأقل.
         </Text>
 
@@ -102,7 +102,7 @@ export function SignUpScreen() {
         </View>
 
         {error ? (
-          <Text className="mt-[11px] font-tajawal text-sm text-error">{error}</Text>
+          <Text className="mt-[11px] font-tajawal text-sm text-danger">{error}</Text>
         ) : null}
 
         <View style={{ marginTop: error ? 14 : 33 }}>
@@ -119,7 +119,7 @@ export function SignUpScreen() {
           onPress={() => router.replace("/sign-in")}
           className="mb-2 mt-7 items-center active:opacity-60"
         >
-          <Text className="font-tajawal-bold text-[15px] text-ink">
+          <Text className="font-tajawal-bold text-[15px] text-text-primary">
             لديك حساب؟ سجّل الدخول
           </Text>
         </Pressable>

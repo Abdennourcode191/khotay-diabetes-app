@@ -26,7 +26,7 @@ export function InsightsCurrentScreen() {
       >
         <ScreenHeader title="بيانات غير كافية" fallback="/insights" />
         <View className="mt-8 gap-3">
-          <Text className="font-tajawal-bold text-base leading-[22px] text-ink">{range.label}</Text>
+          <Text className="font-tajawal-bold text-base leading-[22px] text-text-primary">{range.label}</Text>
           <InsufficientBlock
             body={
               recorded > 0

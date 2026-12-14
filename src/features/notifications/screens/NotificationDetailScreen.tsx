@@ -84,24 +84,24 @@ export function NotificationDetailScreen() {
 
         {!loading && !item ? (
           <View className="mt-8 gap-3">
-            <Text className="font-tajawal text-base leading-[22px] text-muted">
+            <Text className="font-tajawal text-base leading-[22px] text-text-secondary">
               لم نجد هذا الإشعار.
             </Text>
             <Button title="العودة إلى الإشعارات" onPress={backToList} />
           </View>
         ) : item && item.type === "weekly-summary" ? (
           <View className="mt-8 gap-3">
-            <View className="gap-1.5 rounded-2xl bg-soft px-4 py-3">
-              <Text className="font-tajawal-bold text-2xl leading-[34px] text-ink">ملخص أسبوعك متاح</Text>
-              <Text className="font-tajawal-bold text-[15px] leading-[21px] text-ink">
+            <View className="gap-1.5 rounded-2xl bg-surface-soft px-4 py-3">
+              <Text className="font-tajawal-bold text-2xl leading-[34px] text-text-primary">ملخص أسبوعك متاح</Text>
+              <Text className="font-tajawal-bold text-[15px] leading-[21px] text-text-primary">
                 {item.summary?.rangeText}
               </Text>
-              <Text className="font-tajawal text-[17px] leading-6 text-ink">{item.summary?.text}</Text>
-              <Text className="font-tajawal text-[13px] leading-[18px] text-muted">
+              <Text className="font-tajawal text-[17px] leading-6 text-text-primary">{item.summary?.text}</Text>
+              <Text className="font-tajawal text-[13px] leading-[18px] text-text-secondary">
                 {`${item.read ? "مقروء" : "غير مقروء"} · ${formatDayMonth(item.at)}، ${timeText}`}
               </Text>
             </View>
-            <Text className="font-tajawal text-sm leading-5 text-muted">
+            <Text className="font-tajawal text-sm leading-5 text-text-secondary">
               ملخص وصفي لبياناتك، دون تشخيص أو اقتراح علاج.
             </Text>
             <Button title="فتح الرؤى الأسبوعية" onPress={() => router.push("/insights")} />
@@ -109,29 +109,29 @@ export function NotificationDetailScreen() {
           </View>
         ) : item && item.type !== "weekly-summary" && detail ? (
           <View className="mt-8 gap-3">
-            <View className="gap-1.5 rounded-2xl bg-soft px-4 py-3">
-              <Text className="font-tajawal-bold text-[23px] leading-8 text-ink">
+            <View className="gap-1.5 rounded-2xl bg-surface-soft px-4 py-3">
+              <Text className="font-tajawal-bold text-[23px] leading-8 text-text-primary">
                 {item.type === "medication"
                   ? (item.label ?? "الدواء")
                   : item.type === "glucose"
                     ? COPY.glucose.cardTitle
                     : COPY.activity.cardTitle}
               </Text>
-              <Text className="font-tajawal text-sm leading-5 text-muted">
+              <Text className="font-tajawal text-sm leading-5 text-text-secondary">
                 {`${formatDayMonth(item.at)} · ${timeText}`}
               </Text>
-              <Text className="font-tajawal-bold text-sm leading-5 text-primary">
+              <Text className="font-tajawal-bold text-sm leading-5 text-action">
                 {item.read ? "مقروء" : "غير مقروء"}
               </Text>
-              <Text className="font-tajawal text-[17px] leading-6 text-ink">{detail.body}</Text>
+              <Text className="font-tajawal text-[17px] leading-6 text-text-primary">{detail.body}</Text>
             </View>
 
             {item.type === "medication" ? (
               <>
-                <Text className="font-tajawal-bold text-[15px] leading-[21px] text-ink">
+                <Text className="font-tajawal-bold text-[15px] leading-[21px] text-text-primary">
                   حالة الدواء الحالية
                 </Text>
-                <Text className="font-tajawal text-[15px] leading-[21px] text-muted">
+                <Text className="font-tajawal text-[15px] leading-[21px] text-text-secondary">
                   {`حالة اليوم: ${
                     item.refId && latest[item.refId] ? STATUS_TEXT[latest[item.refId].status] : "لم يُسجّل بعد"
                   }`}
@@ -139,7 +139,7 @@ export function NotificationDetailScreen() {
               </>
             ) : null}
 
-            <Text className="font-tajawal text-sm leading-5 text-muted">
+            <Text className="font-tajawal text-sm leading-5 text-text-secondary">
               قراءة الإشعار لا تحفظ متابعة أو تزيد الإنجاز.
             </Text>
             <Button
@@ -151,7 +151,7 @@ export function NotificationDetailScreen() {
               onPress={() => router.push("/notification-settings")}
               className="active:opacity-60"
             >
-              <Text className="font-tajawal-bold text-sm leading-5 text-primary">
+              <Text className="font-tajawal-bold text-sm leading-5 text-action">
                 {"تعديل تفضيلات التذكير  ‹"}
               </Text>
             </Pressable>

@@ -79,14 +79,14 @@ export function ActivityHabitsScreen() {
         }}
       >
         <BackButton fallback="/my-day" />
-        <Text className="mt-2.5 font-tajawal-bold text-[28px] leading-[39px] text-ink">
+        <Text className="mt-2.5 font-tajawal-bold text-[28px] leading-[39px] text-text-primary">
           النشاط والعادات
         </Text>
-        <Text className="mt-[7px] font-tajawal text-base leading-[22px] text-muted">
+        <Text className="mt-[7px] font-tajawal text-base leading-[22px] text-text-secondary">
           سجّل ما يناسب يومك، دون أهداف مفروضة.
         </Text>
 
-        <Text className="mt-9 font-tajawal-bold text-lg leading-[25px] text-ink">
+        <Text className="mt-9 font-tajawal-bold text-lg leading-[25px] text-text-primary">
           ما الذي تودّ تسجيله؟
         </Text>
         <View className="mt-[15px] gap-3">
@@ -128,12 +128,12 @@ export function ActivityHabitsScreen() {
           </View>
         ) : null}
 
-        {error ? <Text className="mt-3 font-tajawal text-sm text-error">{error}</Text> : null}
+        {error ? <Text className="mt-3 font-tajawal text-sm text-danger">{error}</Text> : null}
 
         <View className="mt-9">
           <Button title="حفظ المتابعة" onPress={save} loading={saving} disabled={!canSave} />
         </View>
-        <Text className="mt-3 text-center font-tajawal text-sm text-muted">
+        <Text className="mt-3 text-center font-tajawal text-sm text-text-secondary">
           يمكنك تحديث هذا السجل في أي وقت.
         </Text>
       </ScrollView>

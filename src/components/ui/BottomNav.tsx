@@ -3,6 +3,7 @@ import { Pressable, Text, View } from "react-native";
 import { Href, useRouter } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { CardShadow } from "../../constants/theme";
 
 type IconName = ComponentProps<typeof Ionicons>["name"];
 export type TabKey = "my-day" | "my-data" | "insights" | "notifications";
@@ -20,7 +21,10 @@ export function BottomNav({ active }: { active: TabKey }) {
   const router = useRouter();
 
   return (
-    <View className="border-t border-line bg-white" style={{ paddingBottom: insets.bottom }}>
+    <View
+      className="rounded-t-[24px] border-t border-border bg-white"
+      style={[{ paddingBottom: insets.bottom }, CardShadow]}
+    >
       <View className="h-[76px] flex-row">
         {TABS.map((tab) => {
           const isActive = tab.key === active;
@@ -32,12 +36,12 @@ export function BottomNav({ active }: { active: TabKey }) {
               }}
               accessibilityRole="tab"
               accessibilityState={{ selected: isActive }}
-              className={`flex-1 items-center pt-3 ${isActive ? "bg-soft" : ""}`}
+              className={`mx-1 flex-1 items-center justify-center rounded-[18px] ${isActive ? "bg-surface-soft" : ""}`}
             >
-              <Ionicons name={tab.icon} size={24} color={isActive ? "#2563eb" : "#536b87"} />
+              <Ionicons name={tab.icon} size={24} color={isActive ? "#2563eb" : "#4d657c"} />
               <Text
                 className={`mt-[7px] text-sm ${
-                  isActive ? "font-tajawal-bold text-primary" : "font-tajawal text-muted"
+                  isActive ? "font-tajawal-bold text-action" : "font-tajawal text-text-secondary"
                 }`}
               >
                 {tab.label}

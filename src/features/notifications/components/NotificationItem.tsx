@@ -11,17 +11,17 @@ export function NotificationItem({ item, onPress }: Props) {
       onPress={onPress}
       accessibilityRole="button"
       className={`gap-[3px] rounded-2xl px-4 py-2.5 active:opacity-80 ${
-        item.read ? "bg-white" : "bg-soft"
+        item.read ? "bg-white" : "bg-surface-soft"
       }`}
     >
-      <Text className="font-tajawal-bold text-base leading-[22px] text-ink">
+      <Text className="font-tajawal-bold text-base leading-[22px] text-text-primary">
         {notificationTitle(item)}
       </Text>
       <View className="flex-row justify-between">
-        <Text className="font-tajawal-bold text-xs leading-[17px] text-primary">
+        <Text className="font-tajawal-bold text-xs leading-[17px] text-action">
           {item.read ? "مقروء" : "غير مقروء"}
         </Text>
-        <Text className="font-tajawal text-xs leading-[17px] text-muted">
+        <Text className="font-tajawal text-xs leading-[17px] text-text-secondary">
           {timeLabel(toHHmm(item.at))}
         </Text>
       </View>

@@ -13,16 +13,16 @@ export function OnboardingHeader({ step, label = "إعداد تجربتك" }: Pr
       <View className="flex-row items-center gap-4">
         {/* On the first step there is nothing to go back to, so the arrow does nothing */}
         <BackButton fallback={null} />
-        <Text className="flex-1 font-tajawal-bold text-xs text-muted">{label}</Text>
+        <Text className="flex-1 font-tajawal-bold text-xs text-text-secondary">{label}</Text>
         {/* The marks around the text keep "01 / 06" in left-to-right order */}
-        <Text className="font-tajawal-medium text-xs text-muted">{`\u202A${counter}\u202C`}</Text>
+        <Text className="font-tajawal-medium text-xs text-text-secondary">{`\u202A${counter}\u202C`}</Text>
       </View>
 
       <View className="mt-4 flex-row gap-2">
         {Array.from({ length: ONBOARDING_STEPS }, (_, i) => (
           <View
             key={i}
-            className={`h-1 flex-1 rounded-sm ${i < step ? "bg-primary" : "bg-line"}`}
+            className={`h-1 flex-1 rounded-sm ${i < step ? "bg-action" : "bg-disabled"}`}
           />
         ))}
       </View>

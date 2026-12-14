@@ -22,7 +22,7 @@ export function PlanSavedScreen() {
       >
         <View className="flex-row items-center gap-4">
           <BackButton fallback={null} />
-          <Text className="flex-1 font-tajawal-bold text-xs text-muted">إعداد خطتك</Text>
+          <Text className="flex-1 font-tajawal-bold text-xs text-text-secondary">إعداد خطتك</Text>
         </View>
 
         <Image
@@ -31,16 +31,16 @@ export function PlanSavedScreen() {
           resizeMode="contain"
         />
 
-        <Text className="mt-10 font-tajawal-medium text-4xl leading-[50px] text-ink">خطتك جاهزة</Text>
-        <Text className="mt-[26px] font-tajawal text-[17px] leading-6 text-muted">
+        <Text className="mt-10 font-tajawal-medium text-4xl leading-[50px] text-text-primary">خطتك جاهزة</Text>
+        <Text className="mt-[26px] font-tajawal text-[17px] leading-6 text-text-secondary">
           يمكنك الآن تنظيم يومك بالاعتماد على المعلومات التي أدخلتها من خطتك الطبية.
         </Text>
 
-        <View className="mt-[47px] h-[88px] flex-row items-center gap-5 rounded-2xl bg-soft px-5">
+        <View className="mt-[47px] h-[88px] flex-row items-center gap-5 rounded-2xl bg-surface-soft px-5">
           <Ionicons name="checkmark" size={24} color="#173a63" />
           <View className="flex-1">
-            <Text className="font-tajawal-bold text-lg leading-[25px] text-ink">حُفظت خطتك</Text>
-            <Text className="mt-1 font-tajawal text-sm text-muted">كل تفاصيلك قابلة للتعديل لاحقًا.</Text>
+            <Text className="font-tajawal-bold text-lg leading-[25px] text-text-primary">حُفظت خطتك</Text>
+            <Text className="mt-1 font-tajawal text-sm text-text-secondary">كل تفاصيلك قابلة للتعديل لاحقًا.</Text>
           </View>
         </View>
 

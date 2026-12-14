@@ -66,8 +66,8 @@ export function PrivacyScreen() {
               <Ionicons name={p.icon} size={24} color="#173a63" />
             </View>
             <View className="flex-1">
-              <Text className="font-tajawal-bold text-[17px] leading-6 text-ink">{p.title}</Text>
-              <Text className="mt-1 font-tajawal text-[15px] leading-[21px] text-muted">
+              <Text className="font-tajawal-bold text-[17px] leading-6 text-text-primary">{p.title}</Text>
+              <Text className="mt-1 font-tajawal text-[15px] leading-[21px] text-text-secondary">
                 {p.text}
               </Text>
             </View>

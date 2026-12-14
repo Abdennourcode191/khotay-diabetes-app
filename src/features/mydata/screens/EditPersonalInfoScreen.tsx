@@ -67,10 +67,10 @@ export function EditPersonalInfoScreen() {
             value={age}
             onChangeText={(t) => setAge(t.replace(/\D/g, ""))}
           />
-          <Text className="font-tajawal text-sm leading-5 text-muted">
+          <Text className="font-tajawal text-sm leading-5 text-text-secondary">
             لا تتغير معلوماتك حتى تضغط حفظ.
           </Text>
-          {error ? <Text className="font-tajawal text-sm text-error">{error}</Text> : null}
+          {error ? <Text className="font-tajawal text-sm text-danger">{error}</Text> : null}
           <Button title="حفظ التعديلات" onPress={save} loading={saving} />
           <Button variant="secondary" title="إلغاء دون حفظ" onPress={() => router.back()} />
         </View>

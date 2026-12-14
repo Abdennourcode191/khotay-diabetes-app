@@ -60,7 +60,7 @@ export function EditDiabetesInfoScreen() {
           <ScreenHeader title="تعديل معلومات السكري" fallback="/my-profile" />
 
           <View className="mt-8 gap-3">
-            <Text className="font-tajawal text-sm leading-5 text-muted">
+            <Text className="font-tajawal text-sm leading-5 text-text-secondary">
               هذا لا يحدد علاجًا أو جرعة.
             </Text>
             <PickerField
@@ -78,7 +78,7 @@ export function EditDiabetesInfoScreen() {
               value={year}
               onChangeText={(t) => setYear(t.replace(/\D/g, ""))}
             />
-            {error ? <Text className="font-tajawal text-sm text-error">{error}</Text> : null}
+            {error ? <Text className="font-tajawal text-sm text-danger">{error}</Text> : null}
             <Button title="حفظ معلومات السكري" onPress={save} loading={saving} />
             <Button variant="secondary" title="إلغاء دون حفظ" onPress={() => router.back()} />
           </View>

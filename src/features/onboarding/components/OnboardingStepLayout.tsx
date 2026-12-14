@@ -59,18 +59,18 @@ export function OnboardingStepLayout({
         <OnboardingHeader step={step} label={label} />
 
         <Text
-          className={`font-tajawal-medium text-ink ${
+          className={`font-tajawal-medium text-text-primary ${
             titleSize === "md" ? "mt-7 text-[30px] leading-[42px]" : "mt-[38px] text-[32px] leading-[45px]"
           }`}
         >
           {title}
         </Text>
-        <Text className="mt-1.5 font-tajawal text-base leading-[22px] text-muted">{subtitle}</Text>
+        <Text className="mt-1.5 font-tajawal text-base leading-[22px] text-text-secondary">{subtitle}</Text>
 
         <View className="mt-[26px]">{children}</View>
 
         <View className="flex-1" />
-        {error ? <Text className="mt-[11px] font-tajawal text-sm text-error">{error}</Text> : null}
+        {error ? <Text className="mt-[11px] font-tajawal text-sm text-danger">{error}</Text> : null}
 
         <View className="mt-8">
           <Button
@@ -88,7 +88,7 @@ export function OnboardingStepLayout({
           >
             <Text
               className={`font-tajawal-bold ${
-                linkTone === "primary" ? "text-[15px] leading-[21px] text-primary" : "text-sm leading-5 text-ink"
+                linkTone === "primary" ? "text-[15px] leading-[21px] text-action" : "text-sm leading-5 text-text-primary"
               }`}
             >
               {secondaryLabel}
@@ -96,7 +96,7 @@ export function OnboardingStepLayout({
           </Pressable>
         ) : null}
         {footnote ? (
-          <Text className="mt-[11px] text-center font-tajawal text-sm text-muted">{footnote}</Text>
+          <Text className="mt-[11px] text-center font-tajawal text-sm text-text-secondary">{footnote}</Text>
         ) : null}
       </ScrollView>
     </Screen>

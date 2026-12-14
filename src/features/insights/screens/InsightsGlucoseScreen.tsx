@@ -25,15 +25,15 @@ export function InsightsGlucoseScreen() {
     <InsightsFrame title={period === "week" ? "السكر خلال الأسبوع" : "السكر خلال الشهر"} period={period} onPeriodChange={setPeriod} rangeLabel={range.label}>
       {loading ? null : !g || g.count === 0 ? (
         <>
-          <Text className="font-tajawal text-base leading-[22px] text-muted">لا توجد قراءات في هذه الفترة.</Text>
+          <Text className="font-tajawal text-base leading-[22px] text-text-secondary">لا توجد قراءات في هذه الفترة.</Text>
           <Button title="تسجيل قراءة جديدة" onPress={() => router.push("/log-glucose")} />
           <Button variant="secondary" title="العودة إلى الملخص" onPress={back} />
         </>
       ) : (
         <>
-          <View className="gap-1.5 rounded-2xl bg-soft px-4 py-2.5">
-            <Text className="font-tajawal-bold text-[21px] leading-[29px] text-ink">{`متوسط القراءات: ${g.average} mg/dL`}</Text>
-            <Text className="font-tajawal text-sm leading-5 text-muted">{`${readingsText(g.count)} خلال ${daysText(days)}`}</Text>
+          <View className="gap-1.5 rounded-2xl bg-surface-soft px-4 py-2.5">
+            <Text className="font-tajawal-bold text-[21px] leading-[29px] text-text-primary">{`متوسط القراءات: ${g.average} mg/dL`}</Text>
+            <Text className="font-tajawal text-sm leading-5 text-text-secondary">{`${readingsText(g.count)} خلال ${daysText(days)}`}</Text>
             <BarChart
               gap={period === "week" ? 7 : 3}
               max={glucoseAxisMax(g.max)}
@@ -43,18 +43,18 @@ export function InsightsGlucoseScreen() {
                 onPress: d ? () => router.push({ pathname: "/measurement-details", params: { id: d.recordId } }) : undefined,
               }))}
             />
-            <Text className="font-tajawal text-xs leading-[17px] text-muted">اضغط أي عمود لفتح القراءة.</Text>
+            <Text className="font-tajawal text-xs leading-[17px] text-text-secondary">اضغط أي عمود لفتح القراءة.</Text>
           </View>
           <View className="gap-1.5 rounded-2xl bg-white px-4 py-2.5">
-            <Text className="font-tajawal-bold text-[17px] leading-6 text-ink">{`أقل قيمة مسجّلة: ${g.min} mg/dL`}</Text>
-            <Text className="font-tajawal-bold text-[17px] leading-6 text-ink">{`أعلى قيمة مسجّلة: ${g.max} mg/dL`}</Text>
+            <Text className="font-tajawal-bold text-[17px] leading-6 text-text-primary">{`أقل قيمة مسجّلة: ${g.min} mg/dL`}</Text>
+            <Text className="font-tajawal-bold text-[17px] leading-6 text-text-primary">{`أعلى قيمة مسجّلة: ${g.max} mg/dL`}</Text>
             {g.latest?.context ? (
-              <Text className="font-tajawal text-[13px] leading-[18px] text-muted">
+              <Text className="font-tajawal text-[13px] leading-[18px] text-text-secondary">
                 {`السياق: ${g.latest.context}، ${timeLabel(toHHmm(g.latest.measuredAt))}`}
               </Text>
             ) : null}
           </View>
-          <Text className="font-tajawal text-[13px] leading-[18px] text-muted">
+          <Text className="font-tajawal text-[13px] leading-[18px] text-text-secondary">
             الارتفاع النسبي للأعمدة يصف القيم فقط؛ لا توجد حدود علاجية أو استنتاجات طبية.
           </Text>
           <Button title="سجل الأسبوع الأخير" onPress={() => router.push("/measurements")} />

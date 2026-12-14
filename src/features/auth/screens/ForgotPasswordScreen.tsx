@@ -50,21 +50,21 @@ export function ForgotPasswordScreen() {
 
         {sent ? (
           <>
-            <View className="mt-[34px] h-[88px] w-[88px] items-center justify-center rounded-[28px] bg-soft">
+            <View className="mt-[34px] h-[88px] w-[88px] items-center justify-center rounded-[28px] bg-surface-soft">
               <Ionicons name="mail-outline" size={44} color="#173a63" />
             </View>
-            <Text className="mt-9 font-tajawal-medium text-[32px] leading-[45px] text-ink">
+            <Text className="mt-9 font-tajawal-medium text-[32px] leading-[45px] text-text-primary">
               تفقّد بريدك الإلكتروني.
             </Text>
-            <Text className="mt-[13px] font-tajawal text-[17px] leading-6 text-muted">
+            <Text className="mt-[13px] font-tajawal text-[17px] leading-6 text-text-secondary">
               إذا كان هذا البريد مرتبطًا بحساب، فسيصلك رابط لاستعادته.
             </Text>
 
-            <View className="mt-[55px] min-h-[140px] rounded-[20px] bg-soft p-5">
-              <Text className="font-tajawal-bold text-[17px] text-ink">
+            <View className="mt-[55px] min-h-[140px] rounded-[20px] bg-surface-soft p-5">
+              <Text className="font-tajawal-bold text-[17px] text-text-primary">
                 بداية جديدة، بأمان.
               </Text>
-              <Text className="mt-[11px] font-tajawal text-base leading-[22px] text-ink">
+              <Text className="mt-[11px] font-tajawal text-base leading-[22px] text-text-primary">
                 افتح الرابط في بريدك لاختيار كلمة مرور جديدة. الرابط صالح لفترة محدودة، فاستخدمه قريبًا.
               </Text>
             </View>
@@ -80,20 +80,20 @@ export function ForgotPasswordScreen() {
               }}
               className="mb-6 mt-7 items-center active:opacity-60"
             >
-              <Text className="font-tajawal-bold text-[15px] text-ink">
+              <Text className="font-tajawal-bold text-[15px] text-text-primary">
                 جرّب بريدًا إلكترونيًا آخر
               </Text>
             </Pressable>
           </>
         ) : (
           <>
-            <Text className="mt-[26px] font-tajawal-bold text-xs text-muted">
+            <Text className="mt-[26px] font-tajawal-bold text-xs text-text-secondary">
               لنُعِدك إلى حسابك
             </Text>
-            <Text className="mt-[13px] font-tajawal-medium text-[32px] leading-[45px] text-ink">
+            <Text className="mt-[13px] font-tajawal-medium text-[32px] leading-[45px] text-text-primary">
               {"نسيت\nكلمة المرور؟"}
             </Text>
-            <Text className="mt-1.5 font-tajawal text-base text-muted">
+            <Text className="mt-1.5 font-tajawal text-base text-text-secondary">
               لا بأس. أدخل بريدك الإلكتروني لنرسل لك رابطًا آمنًا لاستعادة حسابك.
             </Text>
 
@@ -115,7 +115,7 @@ export function ForgotPasswordScreen() {
             </View>
 
             {error ? (
-              <Text className="mt-[11px] font-tajawal text-sm text-error">{error}</Text>
+              <Text className="mt-[11px] font-tajawal text-sm text-danger">{error}</Text>
             ) : null}
 
             <View style={{ marginTop: error ? 14 : 44 }}>
@@ -128,15 +128,15 @@ export function ForgotPasswordScreen() {
             </View>
 
             <Pressable onPress={goToSignIn} className="mt-[30px] items-center active:opacity-60">
-              <Text className="font-tajawal-bold text-[15px] text-ink">
+              <Text className="font-tajawal-bold text-[15px] text-text-primary">
                 العودة لتسجيل الدخول
               </Text>
             </Pressable>
 
             <View className="flex-1" />
             <View className="mb-16 flex-row items-center gap-3">
-              <Ionicons name="shield-checkmark-outline" size={24} color="#536b87" />
-              <Text className="font-tajawal text-sm text-muted">حسابك يبقى محميًا.</Text>
+              <Ionicons name="shield-checkmark-outline" size={24} color="#4d657c" />
+              <Text className="font-tajawal text-sm text-text-secondary">حسابك يبقى محميًا.</Text>
             </View>
           </>
         )}

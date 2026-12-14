@@ -21,10 +21,10 @@ export function ReadingRow({ record, onPress }: Props) {
       accessibilityRole="button"
       className="rounded-2xl bg-white px-4 py-[3px] active:opacity-80"
     >
-      <Text className="font-tajawal-bold text-[17px] leading-6 text-ink">
+      <Text className="font-tajawal-bold text-[17px] leading-6 text-text-primary">
         {`${record.value} ${record.unit}`}
       </Text>
-      <Text numberOfLines={1} className="mt-px font-tajawal text-xs leading-[17px] text-muted">
+      <Text numberOfLines={1} className="mt-px font-tajawal text-xs leading-[17px] text-text-secondary">
         {line}
       </Text>
     </Pressable>

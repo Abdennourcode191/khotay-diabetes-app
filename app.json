@@ -17,12 +17,14 @@
       [
         "expo-splash-screen",
         {
-          "backgroundColor": "#195be8",
+          "backgroundColor": "#1d54cb",
           "image": "./assets/images/logo-white.png",
           "imageWidth": 80
         }
       ],
-      "expo-font"
+      "expo-font",
+      "expo-image",
+      "expo-status-bar"
     ],
     "experiments": {
       "typedRoutes": true,

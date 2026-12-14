@@ -28,7 +28,7 @@ export function AppLogo({ variant = "navy", size = "sm" }: Props) {
           isLarge
             ? "font-tajawal-medium text-[40px]"
             : "font-tajawal-bold text-2xl"
-        } ${variant === "white" ? "text-white" : "text-ink"}`}
+        } ${variant === "white" ? "text-white" : "text-text-primary"}`}
       >
         تالو
       </Text>

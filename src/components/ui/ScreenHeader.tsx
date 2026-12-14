@@ -9,8 +9,8 @@ export function ScreenHeader({ title, fallback = "/my-day", small }: Props) {
     <View className="flex-row items-start gap-3">
       <BackButton fallback={fallback} />
       <Text
-        className={`mt-1.5 flex-1 font-tajawal-bold leading-[34px] text-ink ${
-          small ? "text-[21px]" : "text-[26px]"
+        className={`mt-1.5 flex-1 font-tajawal-bold leading-[34px] text-text-action ${
+          small ? "text-heading" : "text-title"
         }`}
       >
         {title}

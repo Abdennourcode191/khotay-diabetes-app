@@ -24,7 +24,7 @@ export function SplashView() {
 
   return (
     <View
-      className="flex-1 overflow-hidden bg-splash"
+      className="flex-1 overflow-hidden bg-action-link"
       style={{ direction: "rtl" }}
     >
       {/* Soft horizon: a wide flattened circle peeking from the bottom */}
@@ -36,7 +36,7 @@ export function SplashView() {
           width: 780,
           height: 780,
           borderRadius: 390,
-          backgroundColor: "#2C6BEA",
+          backgroundColor: "#1d54cb",
           transform: [{ scaleY: 0.3 }],
         }}
       />
@@ -68,7 +68,7 @@ export function SplashView() {
           width: 64,
           height: 3,
           borderRadius: 2,
-          backgroundColor: "#7ca7ff",
+          backgroundColor: "#e3eeff",
           overflow: "hidden",
         }}
       >

@@ -77,21 +77,21 @@ export function DiabetesProfileScreen() {
           ))}
         </View>
 
-        <Text className="mt-6 font-tajawal-medium text-sm text-ink">
+        <Text className="mt-6 font-tajawal-medium text-sm text-text-primary">
           متى تم تشخيصك؟ (اختياري)
         </Text>
         <Pressable
           onPress={() => setSheetOpen(true)}
-          className="mt-[9px] h-14 flex-row items-center justify-between rounded-[14px] border border-line bg-white px-4"
+          className="mt-[9px] h-14 flex-row items-center justify-between rounded-[14px] border border-border bg-white px-4"
         >
           <Text
             className={`font-tajawal text-base ${
-              timeframe === "prefer-not" ? "text-muted" : "text-ink"
+              timeframe === "prefer-not" ? "text-text-secondary" : "text-text-primary"
             }`}
           >
             {timeframeLabel}
           </Text>
-          <Ionicons name="chevron-down" size={24} color="#536b87" />
+          <Ionicons name="chevron-down" size={24} color="#4d657c" />
         </Pressable>
       </OnboardingStepLayout>
 

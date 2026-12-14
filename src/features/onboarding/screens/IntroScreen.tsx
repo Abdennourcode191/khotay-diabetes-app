@@ -64,24 +64,24 @@ export function IntroScreen() {
       >
         <OnboardingHeader step={1} />
 
-        <Text className="mt-[38px] font-tajawal-medium text-[32px] leading-[45px] text-ink">
+        <Text className="mt-[38px] font-tajawal-medium text-[32px] leading-[45px] text-text-primary">
           {"لنصنع مساحة\nتُشبه يومك."}
         </Text>
-        <Text className="mt-1.5 font-tajawal text-base leading-[22px] text-muted">
+        <Text className="mt-1.5 font-tajawal text-base leading-[22px] text-text-secondary">
           خطوات بسيطة لتجربة تناسبك. يمكنك تعديل اختياراتك لاحقًا.
         </Text>
 
         <View className="mt-[46px] gap-8">
           {points.map((p) => (
             <View key={p.title} className="flex-row items-start gap-4">
-              <View className="h-11 w-11 items-center justify-center rounded-[14px] bg-soft">
+              <View className="h-11 w-11 items-center justify-center rounded-[14px] bg-surface-soft">
                 <Ionicons name={p.icon} size={24} color="#173a63" />
               </View>
               <View className="flex-1">
-                <Text className="font-tajawal-bold text-[17px] leading-6 text-ink">
+                <Text className="font-tajawal-bold text-[17px] leading-6 text-text-primary">
                   {p.title}
                 </Text>
-                <Text className="mt-1 font-tajawal text-sm text-muted">
+                <Text className="mt-1 font-tajawal text-sm text-text-secondary">
                   {p.text}
                 </Text>
               </View>
@@ -91,14 +91,14 @@ export function IntroScreen() {
 
         <View className="flex-1" />
         {error ? (
-          <Text className="mt-[11px] font-tajawal text-sm text-error">
+          <Text className="mt-[11px] font-tajawal text-sm text-danger">
             {error}
           </Text>
         ) : null}
         <View className="mt-8">
           <Button title="متابعة" onPress={handleContinue} loading={saving} />
         </View>
-        <Text className="mt-[11px] text-center font-tajawal text-sm text-muted">
+        <Text className="mt-[11px] text-center font-tajawal text-sm text-text-secondary">
           دقيقتان تقريبًا. وعلى راحتك دائمًا.
         </Text>
       </ScrollView>

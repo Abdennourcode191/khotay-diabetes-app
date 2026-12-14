@@ -50,7 +50,7 @@ export function DateTimeSheet({ visible, value, onSave, onClose }: Props) {
 
   return (
     <BottomSheet visible={visible} onClose={onClose}>
-      <Text className="font-tajawal-medium text-2xl leading-[34px] text-ink">التاريخ والوقت</Text>
+      <Text className="font-tajawal-medium text-2xl leading-[34px] text-text-primary">التاريخ والوقت</Text>
 
       <View className="mt-[22px]">
         <TextField
@@ -75,8 +75,8 @@ export function DateTimeSheet({ visible, value, onSave, onClose }: Props) {
               onPress={() => setPeriod(period === "am" ? "pm" : "am")}
               className="h-11 items-center justify-center"
             >
-              <View className="rounded-full bg-soft px-3 py-1.5">
-                <Text className="font-tajawal-bold text-sm text-ink">
+              <View className="rounded-full bg-surface-soft px-3 py-1.5">
+                <Text className="font-tajawal-bold text-sm text-text-primary">
                   {period === "am" ? "صباحًا" : "مساءً"}
                 </Text>
               </View>
@@ -85,13 +85,13 @@ export function DateTimeSheet({ visible, value, onSave, onClose }: Props) {
         />
       </View>
 
-      {error ? <Text className="mt-[11px] font-tajawal text-sm text-error">{error}</Text> : null}
+      {error ? <Text className="mt-[11px] font-tajawal text-sm text-danger">{error}</Text> : null}
 
       <View className="mt-7">
         <Button title="حفظ" onPress={handleSave} />
       </View>
       <Pressable onPress={onClose} className="mt-4 h-11 items-center justify-center active:opacity-60">
-        <Text className="font-tajawal-bold text-[15px] text-primary">إلغاء</Text>
+        <Text className="font-tajawal-bold text-[15px] text-action">إلغاء</Text>
       </Pressable>
     </BottomSheet>
   );

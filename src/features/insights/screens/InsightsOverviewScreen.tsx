@@ -42,14 +42,14 @@ export function InsightsOverviewScreen() {
         />
       ) : (
         <>
-          <Pressable onPress={() => open("/insights-glucose")} className="gap-1.5 rounded-2xl bg-soft px-4 py-3 active:opacity-90">
-            <Text className="font-tajawal-bold text-[17px] leading-6 text-ink">{"السكر المسجّل  ‹"}</Text>
+          <Pressable onPress={() => open("/insights-glucose")} className="gap-1.5 rounded-2xl bg-surface-soft px-4 py-3 active:opacity-90">
+            <Text className="font-tajawal-bold text-[17px] leading-6 text-text-primary">{"السكر المسجّل  ‹"}</Text>
             {summary.glucose.count > 0 ? (
               <>
-                <Text className="font-tajawal-bold text-[30px] leading-[42px] text-primary">
+                <Text className="font-tajawal-bold text-[30px] leading-[42px] text-action">
                   {`${summary.glucose.average} mg/dL`}
                 </Text>
-                <Text className="font-tajawal text-[13px] leading-[18px] text-muted">
+                <Text className="font-tajawal text-[13px] leading-[18px] text-text-secondary">
                   {`${readingsText(summary.glucose.count)} · المتوسط الحسابي`}
                 </Text>
                 <BarChart
@@ -62,13 +62,13 @@ export function InsightsOverviewScreen() {
                 />
               </>
             ) : (
-              <Text className="font-tajawal text-sm leading-5 text-muted">لا توجد قراءات في هذه الفترة.</Text>
+              <Text className="font-tajawal text-sm leading-5 text-text-secondary">لا توجد قراءات في هذه الفترة.</Text>
             )}
           </Pressable>
 
           <Pressable onPress={() => open("/insights-medication")} className="gap-1.5 rounded-2xl bg-white px-4 py-3 active:opacity-90">
-            <Text className="font-tajawal-bold text-[17px] leading-6 text-ink">{"متابعة الدواء  ‹"}</Text>
-            <Text className="font-tajawal text-sm leading-5 text-muted">
+            <Text className="font-tajawal-bold text-[17px] leading-6 text-text-primary">{"متابعة الدواء  ‹"}</Text>
+            <Text className="font-tajawal text-sm leading-5 text-text-secondary">
               {summary.medication.hasAny
                 ? `${summary.medication.taken} من ${days} ${daysWord(days)}: تم الأخذ`
                 : "لا توجد سجلات دواء في هذه الفترة."}
@@ -76,8 +76,8 @@ export function InsightsOverviewScreen() {
           </Pressable>
 
           <Pressable onPress={() => open("/insights-activity")} className="gap-1.5 rounded-2xl bg-white px-4 py-3 active:opacity-90">
-            <Text className="font-tajawal-bold text-[17px] leading-6 text-ink">{"النشاط والعادات  ‹"}</Text>
-            <Text className="font-tajawal text-sm leading-5 text-muted">
+            <Text className="font-tajawal-bold text-[17px] leading-6 text-text-primary">{"النشاط والعادات  ‹"}</Text>
+            <Text className="font-tajawal text-sm leading-5 text-text-secondary">
               {summary.activity.activeDays > 0 || summary.habits.days > 0
                 ? `${summary.activity.totalMinutes} دقيقة نشاط · العادات ${summary.habits.days} من ${days}`
                 : "لا يوجد نشاط أو عادات مسجّلة في هذه الفترة."}
@@ -86,10 +86,10 @@ export function InsightsOverviewScreen() {
 
           {period === "week" ? (
             <Pressable onPress={() => router.push("/insights-current" as "/insights")} className="active:opacity-60">
-              <Text className="font-tajawal-bold text-sm leading-5 text-primary">{"الأسبوع الحالي · البيانات غير كافية  ‹"}</Text>
+              <Text className="font-tajawal-bold text-sm leading-5 text-action">{"الأسبوع الحالي · البيانات غير كافية  ‹"}</Text>
             </Pressable>
           ) : null}
-          <Text className="font-tajawal text-xs leading-[17px] text-muted">ملخص وصفي للسجلات فقط، لا تقييم طبي.</Text>
+          <Text className="font-tajawal text-xs leading-[17px] text-text-secondary">ملخص وصفي للسجلات فقط، لا تقييم طبي.</Text>
         </>
       )}
     </InsightsFrame>

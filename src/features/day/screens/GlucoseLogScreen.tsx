@@ -62,10 +62,10 @@ export function GlucoseLogScreen() {
         }}
       >
         <BackButton fallback="/my-day" />
-        <Text className="mt-2.5 font-tajawal-bold text-[28px] leading-[39px] text-ink">
+        <Text className="mt-2.5 font-tajawal-bold text-[28px] leading-[39px] text-text-primary">
           تسجيل قراءة السكر
         </Text>
-        <Text className="mt-[7px] font-tajawal text-base leading-[22px] text-muted">
+        <Text className="mt-[7px] font-tajawal text-base leading-[22px] text-text-secondary">
           أضف القراءة كما ظهرت على جهازك.
         </Text>
 
@@ -93,12 +93,12 @@ export function GlucoseLogScreen() {
           />
         </View>
 
-        <Text className="mt-3.5 font-tajawal-medium text-sm text-muted">الوحدة المحددة: mg/dL</Text>
-        <Text className="mt-5 font-tajawal text-[15px] leading-[21px] text-muted">
+        <Text className="mt-3.5 font-tajawal-medium text-sm text-text-secondary">الوحدة المحددة: mg/dL</Text>
+        <Text className="mt-5 font-tajawal text-[15px] leading-[21px] text-text-secondary">
           هذا سجل شخصي، ولا يفسّر التطبيق القراءة.
         </Text>
 
-        {error ? <Text className="mt-3 font-tajawal text-sm text-error">{error}</Text> : null}
+        {error ? <Text className="mt-3 font-tajawal text-sm text-danger">{error}</Text> : null}
 
         <View className="mt-6">
           <Button title="حفظ القراءة" onPress={save} loading={saving} disabled={value.length === 0} />

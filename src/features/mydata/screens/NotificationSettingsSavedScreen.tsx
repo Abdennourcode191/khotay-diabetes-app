@@ -65,15 +65,15 @@ export function NotificationSettingsSavedScreen() {
 
           {cards.map((c) => (
             <View key={c.title} className="gap-1.5 rounded-2xl bg-white px-4 py-2.5">
-              <Text className="font-tajawal-bold text-base leading-[22px] text-ink">
+              <Text className="font-tajawal-bold text-base leading-[22px] text-text-primary">
                 {c.title}
               </Text>
               <Text
-                className={`font-tajawal text-sm leading-5 ${c.on ? "text-primary" : "text-muted"}`}
+                className={`font-tajawal text-sm leading-5 ${c.on ? "text-action" : "text-text-secondary"}`}
               >
                 {c.on ? "مفعّل" : "متوقف"}
               </Text>
-              <Text className="font-tajawal text-sm leading-5 text-muted">{c.times}</Text>
+              <Text className="font-tajawal text-sm leading-5 text-text-secondary">{c.times}</Text>
             </View>
           ))}
 

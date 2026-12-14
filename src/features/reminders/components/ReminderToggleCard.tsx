@@ -11,13 +11,13 @@ export function ReminderToggleCard({ enabled, onToggle }: Props) {
       accessibilityRole="switch"
       accessibilityState={{ checked: enabled }}
       className={`h-20 flex-row items-center gap-3.5 rounded-[20px] px-[18px] ${
-        enabled ? "bg-soft" : "bg-[#edf2fa]"
+        enabled ? "bg-surface-soft" : "bg-disabled"
       }`}
     >
       <Ionicons name="notifications-outline" size={28} color="#173a63" />
       <View className="flex-1">
-        <Text className="font-tajawal-medium text-[17px] leading-6 text-ink">متابعة يومية</Text>
-        <Text className="mt-px font-tajawal text-sm text-muted">
+        <Text className="font-tajawal-medium text-[17px] leading-6 text-text-primary">متابعة يومية</Text>
+        <Text className="mt-px font-tajawal text-sm text-text-secondary">
           {enabled ? "تذكير واحد بلطف" : "دون تذكيرات حاليًا"}
         </Text>
       </View>

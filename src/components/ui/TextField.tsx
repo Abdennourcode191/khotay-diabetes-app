@@ -12,17 +12,17 @@ export function TextField({ label, trailing, ltr, style, ...inputProps }: Props)
 
   return (
     <View>
-      <Text className="mb-2 font-tajawal-medium text-sm text-ink">{label}</Text>
+      <Text className="mb-2 font-tajawal-medium text-small text-text-action">{label}</Text>
 
       <View
-        className={`rounded-[14px] border bg-white ${
+        className={`rounded-[16px] border bg-white ${
           multiline ? "h-[116px]" : "h-14 justify-center"
-        } ${inputProps.value ? "border-accent-soft" : "border-line"}`}
+        } ${inputProps.value ? "border-mint" : "border-border"}`}
       >
         <TextInput
           {...inputProps}
-          placeholderTextColor="#536b87"
-          className="h-full font-tajawal text-base text-ink"
+          placeholderTextColor="#4d657c"
+          className="h-full font-tajawal text-body text-text-action"
           style={[
             {
               paddingVertical: multiline ? 16 : 0,

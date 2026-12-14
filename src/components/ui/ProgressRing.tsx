@@ -47,7 +47,7 @@ export function ProgressRing({
       </Svg>
       {label ? (
         <Text
-          className="font-tajawal-bold text-heading text-text-primary"
+          className="font-tajawal-bold text-heading text-text-action"
           style={styles.label}
         >
           {label}

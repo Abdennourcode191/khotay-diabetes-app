@@ -1,6 +1,7 @@
 import { ReactNode } from "react";
 import { KeyboardAvoidingView, Modal, Platform, Pressable, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { FloatingShadow } from "../../constants/theme";
 
 type Props = {
   visible: boolean;
@@ -28,13 +29,16 @@ export function BottomSheet({ visible, onClose, children, tone = "canvas", handl
           <Pressable
             onPress={() => {}}
             className={`px-7 pt-6 ${
-              tone === "white" ? "rounded-t-[28px] bg-white" : "rounded-t-3xl bg-canvas"
+              tone === "white" ? "rounded-t-[32px] bg-white" : "rounded-t-[32px] bg-background"
             }`}
-            style={{ direction: "rtl", paddingBottom: insets.bottom + 24 }}
+            style={[
+              { direction: "rtl", paddingBottom: insets.bottom + 24 },
+              FloatingShadow,
+            ]}
           >
             {handle ? (
               <View
-                className="h-1 w-12 rounded-sm bg-line"
+                className="h-1 w-12 rounded-sm bg-disabled"
                 style={{ position: "absolute", top: 12, alignSelf: "center" }}
               />
             ) : null}

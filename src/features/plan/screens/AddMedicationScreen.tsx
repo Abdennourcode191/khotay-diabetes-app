@@ -97,7 +97,7 @@ export function AddMedicationScreen() {
         error={error}
       >
         {notice ? (
-          <Text className="mb-4 font-tajawal-medium text-sm text-ink">{notice}</Text>
+          <Text className="mb-4 font-tajawal-medium text-sm text-text-primary">{notice}</Text>
         ) : null}
 
         <TextField
@@ -116,20 +116,20 @@ export function AddMedicationScreen() {
           />
         </View>
 
-        <Text className="mt-6 font-tajawal-medium text-sm text-ink">التذكير (اختياري)</Text>
-        <View className="mt-2.5 min-h-14 flex-row items-center gap-3 rounded-2xl border border-line bg-white py-2 pe-[15px] ps-[21px]">
+        <Text className="mt-6 font-tajawal-medium text-sm text-text-primary">التذكير (اختياري)</Text>
+        <View className="mt-2.5 min-h-14 flex-row items-center gap-3 rounded-2xl border border-border bg-white py-2 pe-[15px] ps-[21px]">
           <View className="flex-1 flex-row flex-wrap items-center gap-2">
             {times.length === 0 ? (
-              <Text className="font-tajawal text-[17px] text-muted">اختر وقت التذكير</Text>
+              <Text className="font-tajawal text-[17px] text-text-secondary">اختر وقت التذكير</Text>
             ) : (
               times.map((t) => (
                 <Pressable
                   key={t}
                   onPress={() => setTimes((list) => list.filter((x) => x !== t))}
                   accessibilityLabel={`حذف وقت ${timeLabel(t)}`}
-                  className="flex-row items-center gap-1.5 rounded-full bg-soft px-3 py-1.5"
+                  className="flex-row items-center gap-1.5 rounded-full bg-surface-soft px-3 py-1.5"
                 >
-                  <Text className="font-tajawal-medium text-[15px] text-ink">{timeLabel(t)}</Text>
+                  <Text className="font-tajawal-medium text-[15px] text-text-primary">{timeLabel(t)}</Text>
                   <Ionicons name="close" size={14} color="#173a63" />
                 </Pressable>
               ))
@@ -144,12 +144,12 @@ export function AddMedicationScreen() {
             <Ionicons name="add" size={24} color="#2563eb" />
           </Pressable>
         </View>
-        <Text className="mt-2.5 font-tajawal text-sm text-muted">
+        <Text className="mt-2.5 font-tajawal text-sm text-text-secondary">
           وقت تذكير اخترته أنت، وليس موعدًا مقترحًا للعلاج.
         </Text>
 
         <Pressable onPress={() => setNoteSheetOpen(true)} className="mt-3.5 items-center active:opacity-60">
-          <Text className="font-tajawal-bold text-[15px] leading-[21px] text-primary">
+          <Text className="font-tajawal-bold text-[15px] leading-[21px] text-action">
             {note ? "تعديل الملاحظة" : "إضافة ملاحظة (اختياري)"}
           </Text>
         </Pressable>

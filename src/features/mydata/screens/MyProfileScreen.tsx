@@ -32,12 +32,12 @@ export function MyProfileScreen() {
         <ScreenHeader title="ملفي الشخصي" fallback="/my-data" />
 
         <View className="mt-8 gap-3">
-          <View className="gap-1.5 rounded-2xl bg-soft px-4 py-3.5">
-            <Text className="font-tajawal-bold text-[17px] leading-6 text-ink">المعلومات الشخصية</Text>
-            <Text className="font-tajawal-bold text-2xl leading-[34px] text-ink">
+          <View className="gap-1.5 rounded-2xl bg-surface-soft px-4 py-3.5">
+            <Text className="font-tajawal-bold text-[17px] leading-6 text-text-primary">المعلومات الشخصية</Text>
+            <Text className="font-tajawal-bold text-2xl leading-[34px] text-text-primary">
               {profile?.fullName ?? "—"}
             </Text>
-            <Text className="font-tajawal text-base leading-[22px] text-muted">
+            <Text className="font-tajawal text-base leading-[22px] text-text-secondary">
               {profile?.age ? `${profile.age} سنة` : "لم تُضف عمرك بعد"}
             </Text>
           </View>
@@ -47,10 +47,10 @@ export function MyProfileScreen() {
           />
 
           <View className="gap-1.5 rounded-2xl bg-white px-4 py-3.5">
-            <Text className="font-tajawal-bold text-[17px] leading-6 text-ink">معلومات السكري</Text>
-            <Text className="font-tajawal-bold text-lg leading-[25px] text-ink">{typeText}</Text>
-            <Text className="font-tajawal text-[13px] leading-[18px] text-muted">سنة التشخيص</Text>
-            <Text className="font-tajawal text-lg leading-[25px] text-ink">{yearText}</Text>
+            <Text className="font-tajawal-bold text-[17px] leading-6 text-text-primary">معلومات السكري</Text>
+            <Text className="font-tajawal-bold text-lg leading-[25px] text-text-primary">{typeText}</Text>
+            <Text className="font-tajawal text-[13px] leading-[18px] text-text-secondary">سنة التشخيص</Text>
+            <Text className="font-tajawal text-lg leading-[25px] text-text-primary">{yearText}</Text>
           </View>
           <Button
             variant="secondary"
@@ -58,7 +58,7 @@ export function MyProfileScreen() {
             onPress={() => router.push("/edit-diabetes-info")}
           />
 
-          <Text className="font-tajawal text-[13px] leading-[18px] text-muted">
+          <Text className="font-tajawal text-[13px] leading-[18px] text-text-secondary">
             هذه معلومات أدخلتها بنفسك، وليست ملفًا طبيًا.
           </Text>
         </View>

@@ -35,10 +35,10 @@ export function AppointmentSheet({ visible, value, onSave, onClose }: Props) {
 
   return (
     <BottomSheet visible={visible} onClose={onClose}>
-      <Text className="font-tajawal-medium text-2xl leading-[34px] text-ink">
+      <Text className="font-tajawal-medium text-2xl leading-[34px] text-text-primary">
         موعدك القادم (اختياري)
       </Text>
-      <Text className="mt-3.5 font-tajawal text-base leading-[22px] text-muted">
+      <Text className="mt-3.5 font-tajawal text-base leading-[22px] text-text-secondary">
         أدخل الموعد الذي حدده لك فريقك الطبي، إن كان لديك موعد.
       </Text>
 
@@ -53,13 +53,13 @@ export function AppointmentSheet({ visible, value, onSave, onClose }: Props) {
         />
       </View>
 
-      {error ? <Text className="mt-[11px] font-tajawal text-sm text-error">{error}</Text> : null}
+      {error ? <Text className="mt-[11px] font-tajawal text-sm text-danger">{error}</Text> : null}
 
       <View className="mt-[34px]">
         <Button title="حفظ الموعد" onPress={handleSave} />
       </View>
       <Pressable onPress={() => onSave(null)} className="mt-6 items-center active:opacity-60">
-        <Text className="font-tajawal-bold text-[15px] leading-[21px] text-primary">
+        <Text className="font-tajawal-bold text-[15px] leading-[21px] text-action">
           ليس لديّ موعد الآن
         </Text>
       </Pressable>

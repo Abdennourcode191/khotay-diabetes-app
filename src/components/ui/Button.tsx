@@ -15,18 +15,18 @@ export function Button({ title, variant = "primary", loading, disabled, ...props
 
   if (variant === "primary") {
     container = `h-14 items-center justify-center rounded-2xl ${
-      looksDisabled ? "bg-line" : "bg-primary active:opacity-90"
+      looksDisabled ? "bg-disabled" : "bg-action active:opacity-90"
     }`;
-    text = `font-tajawal-bold text-base ${looksDisabled ? "text-muted" : "text-white"}`;
+    text = `font-tajawal-bold text-label ${looksDisabled ? "text-text-secondary" : "text-white"}`;
     spinner = "#ffffff";
   } else if (variant === "secondary") {
-    container = `h-14 items-center justify-center rounded-2xl border border-line bg-canvas ${
+    container = `h-14 items-center justify-center rounded-2xl border border-border bg-background ${
       looksDisabled ? "opacity-50" : "active:opacity-80"
     }`;
-    text = "font-tajawal-bold text-base text-ink";
+    text = "font-tajawal-bold text-base text-text-primary";
   } else {
     container = `items-center justify-center active:opacity-60 ${looksDisabled ? "opacity-50" : ""}`;
-    text = "font-tajawal-bold text-[15px] text-ink";
+    text = "font-tajawal-bold text-[15px] text-text-primary";
   }
 
   return (

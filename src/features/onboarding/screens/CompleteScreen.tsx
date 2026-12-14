@@ -48,16 +48,16 @@ export function CompleteScreen() {
           resizeMode="contain"
         />
 
-        <Text className="mt-[38px] font-tajawal-medium text-4xl leading-[50px] text-ink">
+        <Text className="mt-[38px] font-tajawal-medium text-4xl leading-[50px] text-text-primary">
           {title}
         </Text>
-        <Text className="mt-[11px] font-tajawal text-[17px] leading-6 text-muted">
+        <Text className="mt-[11px] font-tajawal text-[17px] leading-6 text-text-secondary">
           مساحتك جاهزة. ابدأ بخطوة صغيرة، وتابع بما يناسب حياتك.
         </Text>
 
         <View className="mt-[45px] flex-row items-center gap-2">
-          <View className="h-[30px] w-[146px] items-center justify-center rounded-full bg-soft">
-            <Text className="font-tajawal-medium text-xs text-ink">✓  اكتمل الإعداد</Text>
+          <View className="h-[30px] w-[146px] items-center justify-center rounded-full bg-surface-soft">
+            <Text className="font-tajawal-medium text-xs text-text-primary">✓  اكتمل الإعداد</Text>
           </View>
           <Image
             source={require("../../../../assets/images/sparkle.png")}
@@ -66,11 +66,11 @@ export function CompleteScreen() {
         </View>
 
         <View className="flex-1" />
-        {error ? <Text className="mt-[11px] font-tajawal text-sm text-error">{error}</Text> : null}
+        {error ? <Text className="mt-[11px] font-tajawal text-sm text-danger">{error}</Text> : null}
         <View className="mt-8">
           <Button title="إنهاء الإعداد" onPress={handleFinish} loading={saving} />
         </View>
-        <Text className="mt-[11px] text-center font-tajawal-medium text-xs text-muted">
+        <Text className="mt-[11px] text-center font-tajawal-medium text-xs text-text-secondary">
           التالي: إعداد خطة متابعتك
         </Text>
       </ScrollView>

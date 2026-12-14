@@ -22,10 +22,14 @@ export function BottomNav({ active }: { active: TabKey }) {
 
   return (
     <View
-      className="rounded-t-[24px] border-t border-border bg-white"
-      style={[{ paddingBottom: insets.bottom }, CardShadow]}
+      className="absolute start-4 end-4 bg-transparent"
+      style={{ bottom: insets.bottom + 12 }}
+      pointerEvents="box-none"
     >
-      <View className="h-[76px] flex-row">
+      <View
+        className="h-[76px] flex-row rounded-[24px] border border-border bg-white px-1 py-1"
+        style={CardShadow}
+      >
         {TABS.map((tab) => {
           const isActive = tab.key === active;
           return (

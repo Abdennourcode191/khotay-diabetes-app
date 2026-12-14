@@ -1,5 +1,6 @@
 import "../../global.css";
 import { useEffect } from "react";
+import { Platform } from "react-native";
 import { Stack } from "expo-router";
 import * as SplashScreen from "expo-splash-screen";
 import { useAppBootstrap } from "../hooks/useAppBootstrap";
@@ -9,7 +10,10 @@ import { SplashView } from "../features/splash/SplashView";
 import { AuthProvider } from "../features/auth/AuthContext";
 import { ProfileProvider } from "../features/profile/ProfileContext";
 import { PlanFlowProvider } from "../features/plan/PlanFlowContext";
-import { useReminderScheduler } from "../features/reminders/hooks/useReminderScheduler";
+import {
+  NativeNotificationResponse,
+  useReminderScheduler,
+} from "../features/reminders/hooks/useReminderScheduler";
 import { useNotificationFeed } from "../features/notifications/hooks/useNotificationFeed";
 
 setupRTL();
@@ -19,7 +23,12 @@ function GatedStack() {
   useRouteGate();
   useReminderScheduler();
   useNotificationFeed();
-  return <Stack screenOptions={{ headerShown: false }} />;
+  return (
+    <>
+      {Platform.OS !== "web" ? <NativeNotificationResponse /> : null}
+      <Stack screenOptions={{ headerShown: false }} />
+    </>
+  );
 }
 
 function RootNavigator() {

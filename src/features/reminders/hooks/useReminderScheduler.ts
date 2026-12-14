@@ -7,7 +7,6 @@ import { syncReminders } from "../notifications";
 import { useReminders } from "./useReminders";
 
 export function useReminderScheduler() {
-  const router = useRouter();
   const { profile } = useProfile();
   const { medications } = useMedications();
   const { reminders } = useReminders();
@@ -30,8 +29,12 @@ export function useReminderScheduler() {
     });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [signature]);
+}
 
+export function NativeNotificationResponse() {
+  const router = useRouter();
   const lastResponse = Notifications.useLastNotificationResponse();
+
   useEffect(() => {
     const route = lastResponse?.notification.request.content.data?.route;
     if (typeof route === "string") {
@@ -40,4 +43,6 @@ export function useReminderScheduler() {
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [lastResponse]);
+
+  return null;
 }

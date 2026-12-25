@@ -59,10 +59,6 @@ export function CompleteScreen() {
           <View className="h-[30px] w-[146px] items-center justify-center rounded-full bg-surface-soft">
             <Text className="font-tajawal-medium text-xs text-text-primary">✓  اكتمل الإعداد</Text>
           </View>
-          <Image
-            source={require("../../../../assets/images/sparkle.png")}
-            style={{ width: 34, height: 34 }}
-          />
         </View>
 
         <View className="flex-1" />

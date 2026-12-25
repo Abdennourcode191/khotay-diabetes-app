@@ -1,8 +1,9 @@
 {
   "expo": {
-    "name": "Talo",
+    "name": "خُطاي",
     "slug": "Talo",
     "version": "1.0.0",
+    "icon": "./assets/images/App-mainlogo.png",
     "orientation": "portrait",
     "scheme": "talo",
     "userInterfaceStyle": "light",

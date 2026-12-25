@@ -104,7 +104,7 @@ export function VerifyEmailScreen() {
         <View className="mt-[60px] flex-row items-start gap-3 rounded-[20px] bg-surface-soft p-5">
           <Ionicons name="mail-open-outline" size={28} color="#173a63" />
           <Text className="flex-1 font-tajawal text-base leading-[22px] text-text-primary">
-            افتح الرابط في رسالة التأكيد، ثم عد إلى تالو واضغط «تأكيد ومتابعة».
+            افتح الرابط في رسالة التأكيد، ثم عد إلى خُطاي واضغط «تأكيد ومتابعة».
           </Text>
         </View>
 

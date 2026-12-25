@@ -86,7 +86,7 @@ export function AddMedicationScreen() {
         titleSize="md"
         linkTone="primary"
         title={isEdit ? "عدّل دواءك" : "أضف دواءك يدويًا"}
-        subtitle="انقل الاسم والتعليمات من وصفتك. تالو لا يقترح جرعات ولا يغيّر علاجك."
+        subtitle="انقل الاسم والتعليمات من وصفتك. خُطاي لا يقترح جرعات ولا يغيّر علاجك."
         primaryLabel={isEdit ? "حفظ التعديلات" : "حفظ الدواء"}
         onPrimary={() => save(false)}
         primaryLoading={saving}

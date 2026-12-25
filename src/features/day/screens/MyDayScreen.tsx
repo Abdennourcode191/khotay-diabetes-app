@@ -6,7 +6,6 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { MainScreen } from "../../../components/ui/MainScreen";
 import { timeLabel } from "../../../constants/times";
 import { formatLongDate } from "../../../utils/date";
-import { signOutUser } from "../../auth/services/authService";
 import { useTodayLifestyle } from "../../activity/hooks/useTodayLifestyle";
 import { useTodayGlucose } from "../../glucose/hooks/useTodayGlucose";
 import { useMedications } from "../../medications/hooks/useMedications";
@@ -180,11 +179,6 @@ export function MyDayScreen() {
           className="mt-1 h-11 justify-center active:opacity-60"
         >
           <Text className="font-tajawal-bold text-base text-action">ملاحظة سريعة</Text>
-        </Pressable>
-
-        {/* TEMPORARY: the real sign-out will live in Settings */}
-        <Pressable onPress={() => signOutUser()} className="mt-4 items-center active:opacity-60">
-          <Text className="font-tajawal text-sm text-text-secondary">تسجيل الخروج (مؤقت)</Text>
         </Pressable>
       </ScrollView>
     </MainScreen>

@@ -115,7 +115,7 @@ export function SignInScreen() {
         </View>
 
         <View className="mt-9 flex-row justify-center gap-1.5">
-          <Text className="font-tajawal text-[15px] text-text-secondary">جديد في تالو؟</Text>
+          <Text className="font-tajawal text-[15px] text-text-secondary">جديد في خُطاي؟</Text>
           <Pressable onPress={() => router.replace("/sign-up")}>
             <Text className="font-tajawal-bold text-[15px] text-text-primary">أنشئ حسابًا</Text>
           </Pressable>

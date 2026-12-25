@@ -108,7 +108,7 @@ export function MedicationsScreen() {
               />
             </View>
             <Text className="mt-7 font-tajawal text-[15px] leading-[21px] text-text-secondary">
-              هذه معلوماتك المنقولة من وصفتك، وليست توصية علاجية من تالو.
+              هذه معلوماتك المنقولة من وصفتك، وليست توصية علاجية من خُطاي.
             </Text>
           </View>
         )}

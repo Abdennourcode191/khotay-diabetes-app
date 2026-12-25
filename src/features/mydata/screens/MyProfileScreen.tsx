@@ -1,16 +1,20 @@
-import { ScrollView, Text, View } from "react-native";
+import { useState } from "react";
+import { Alert, ScrollView, Text, View } from "react-native";
 import { useRouter } from "expo-router";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Button } from "../../../components/ui/Button";
 import { MainScreen } from "../../../components/ui/MainScreen";
 import { ScreenHeader } from "../../../components/ui/ScreenHeader";
 import { DIABETES_TYPE_LABEL, TIMEFRAME_LABEL } from "../../../constants/diabetes";
+import { signOutUser } from "../../auth/services/authService";
 import { useProfile } from "../../profile/ProfileContext";
 
 export function MyProfileScreen() {
   const insets = useSafeAreaInsets();
   const router = useRouter();
   const { profile } = useProfile();
+  const [signingOut, setSigningOut] = useState(false);
+  const [error, setError] = useState("");
   const diabetes = profile?.diabetesProfile;
 
   const typeText = diabetes?.type ? DIABETES_TYPE_LABEL[diabetes.type] : "لم يُحدَّد النوع";
@@ -19,6 +23,30 @@ export function MyProfileScreen() {
     : diabetes?.diagnosisTimeframe
       ? (TIMEFRAME_LABEL[diabetes.diagnosisTimeframe] ?? "غير محددة")
       : "غير محددة";
+
+  async function logout() {
+    if (signingOut) return;
+    setSigningOut(true);
+    setError("");
+    try {
+      await signOutUser();
+    } catch {
+      setError("تعذّر تسجيل الخروج. حاول مجددًا.");
+    } finally {
+      setSigningOut(false);
+    }
+  }
+
+  function confirmLogout() {
+    Alert.alert(
+      "تسجيل الخروج",
+      "هل تريد تسجيل الخروج من حسابك؟",
+      [
+        { text: "إلغاء", style: "cancel" },
+        { text: "تسجيل الخروج", style: "destructive", onPress: logout },
+      ]
+    );
+  }
 
   return (
     <MainScreen active="my-data">
@@ -61,6 +89,16 @@ export function MyProfileScreen() {
           <Text className="font-tajawal text-[13px] leading-[18px] text-text-secondary">
             هذه معلومات أدخلتها بنفسك، وليست ملفًا طبيًا.
           </Text>
+
+          {error ? (
+            <Text className="font-tajawal text-sm text-danger">{error}</Text>
+          ) : null}
+          <Button
+            variant="secondary"
+            title="تسجيل الخروج"
+            onPress={confirmLogout}
+            loading={signingOut}
+          />
         </View>
       </ScrollView>
     </MainScreen>

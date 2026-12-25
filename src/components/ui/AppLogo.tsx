@@ -30,7 +30,7 @@ export function AppLogo({ variant = "navy", size = "sm" }: Props) {
             : "font-tajawal-bold text-2xl"
         } ${variant === "white" ? "text-white" : "text-text-primary"}`}
       >
-        تالو
+        خُطاي
       </Text>
     </View>
   );
